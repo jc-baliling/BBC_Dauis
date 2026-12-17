@@ -1,69 +1,17 @@
-import Image from "next/image";
+﻿import Link from "next/link";
+import { ArrowRight, Radio } from "lucide-react";
+import { PlayRadio } from "@/components/site-shell";
+import { ServiceTimes } from "@/components/service-times";
+import { TrackedAnchor, TrackedLink } from "@/components/tracked-link";
+import { FeaturedImageGallery } from "@/components/featured-image-gallery";
+export default function Home() { return <>
+  <section className="hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow light">BIBLE BAPTIST CHURCH, BOHOL, PHILIPPINES</p><h1>Striving together for the faith of the gospel.</h1><p className="hero-lede">Join us Sundays at 9:30 AM in Totolan, Dauis, or listen live on Anchor Radio 106.9FM.</p><div className="hero-actions"><TrackedLink event="plan_visit_click" className="button button-white" href="/visit">Plan Your Visit <ArrowRight/></TrackedLink><Link className="button button-outline-light" href="/listen">Listen Live <Radio/></Link></div></div></div></section>
+  <section className="content-section player-overlap"><div className="container"><div className="home-player"><div><p className="eyebrow">LIVE Â· ANCHOR RADIO 106.9FM</p><h2>Listen live</h2><p>Hope and biblical teaching for every day.</p></div><PlayRadio/></div></div></section>
+  <section className="content-section"><div className="container"><p className="eyebrow">CHURCH LIFE AND EVENTS</p><h2>Growing together</h2><FeaturedImageGallery/></div></section>
+  <section className="content-section soft-section"><div className="container"><p className="eyebrow">YOUR FIRST VISIT</p><h2>New here? Here is what to expect.</h2><div className="content-grid three-grid">{[["Come as you are", "Youâ€™ll find a welcoming church family and a place to worship."], ["Find us easily", "We meet on Hontanosas Road in Totolan, Dauis."], ["Say hello first", "Call us if you have questions before your visit."]].map(([title,body])=><article className="info-card" key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
+  <section className="gospel-band"><div className="container band-inner"><div><p className="eyebrow light">YOUR NEW LIFE IN CHRIST</p><h2>Discover the hope of Jesus.</h2><p>Learn about the Bibleâ€™s message of salvation.</p></div><Link className="button button-white" href="/gospel">Download Free PDF <ArrowRight/></Link></div></section>
+  <section className="content-section"><div className="container"><p className="eyebrow">WORSHIP WITH US</p><h2>Service Times</h2><ServiceTimes/></div></section>
+  <section className="content-section soft-section"><div className="container location-inner"><div><p className="eyebrow">COME SAY HELLO</p><h2>Weâ€™d love to welcome you.</h2><p>Hontanosas Rd., Zone 1, Totolan, Dauis, Bohol PH 6339</p><div className="hero-actions"><TrackedLink event="directions_click" className="button button-primary" href="/location">Get Directions</TrackedLink><TrackedAnchor event="call_click" className="button button-outline-blue" href="tel:+63384275091">Call 038-427-5091</TrackedAnchor></div></div><iframe title="Map showing Bible Baptist Church in Dauis" width="100%" height="320" style={{border:0,borderRadius:14}} loading="lazy" src="https://maps.google.com/maps?q=Totolan%2C%20Dauis%2C%20Bohol&t=&z=14&ie=UTF8&iwloc=&output=embed"/></div></section>
+</> }
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+

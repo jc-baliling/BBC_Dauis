@@ -1,0 +1,3 @@
+import { z } from "zod";
+export const contactSchema = z.object({ name: z.string().trim().min(2).max(100), phone: z.string().trim().max(40).optional().default(""), email: z.union([z.email(), z.literal("")]).optional().default(""), type: z.enum(["message", "prayer", "decision"]).default("message"), body: z.string().trim().min(5).max(5000), website: z.string().max(0).optional().default("") });
+export const downloadSchema = z.object({ name: z.string().trim().max(100).optional().default(""), phone: z.string().trim().max(40).optional().default(""), website: z.string().max(0).optional().default("") });
