@@ -1,0 +1,98 @@
+﻿.schedule {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.card {
+  --inset: clamp(16px, 2.3vw, 28px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 30px #172d5810;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px var(--inset);
+  background: var(--soft);
+  color: var(--blue);
+}
+
+.card:first-child .heading {
+  background: linear-gradient(115deg, var(--blue), var(--bright));
+  color: white;
+}
+
+.heading h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.card .note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  margin: 0 var(--inset);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.list {
+  margin: 0 var(--inset);
+}
+
+.list > div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 0;
+}
+
+.list > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.list dt {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.card:first-child dt {
+  width: 5.75rem;
+  padding: 6px 0;
+  text-align: center;
+  background: var(--soft);
+  border-radius: 8px;
+}
+
+.list dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+@media (max-width: 840px) {
+  .schedule { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .list > div { grid-template-columns: 5.75rem 1fr; min-height: 54px; }
+  .list dd { font-size: 14px; }
+  .card .note { font-size: 13px; }
+}

@@ -1,2 +1,35 @@
+﻿import { CalendarDays, Clock3, Sunrise } from "lucide-react";
 import { sundayServices, weekdayServices } from "@/src/content/service-times";
-export function ServiceTimes() { return <div className="content-grid"><article className="info-card"><p className="eyebrow">GATHER WITH US</p><h2>Sundays</h2><div className="time-grid">{sundayServices.map(([time,name])=><div key={name}><b>{time}</b><span>{name}</span></div>)}</div></article><article className="info-card"><p className="eyebrow">WEEKLY GATHERINGS</p><h2>During the Week</h2><div className="time-grid">{weekdayServices.map(([day,name])=><div key={name}><b>{day} · 6:00 PM</b><span>{name}</span></div>)}</div></article></div> }
+import styles from "./service-times.module.css";
+
+export function ServiceTimes() {
+  return (
+    <div className={styles.schedule}>
+      {[
+        { title: "Sundays", Icon: Sunrise, services: sundayServices },
+        { title: "During the Week", Icon: CalendarDays, services: weekdayServices },
+      ].map(({ title, Icon, services }) => (
+        <section key={title} className={styles.card}>
+          <header className={styles.heading}>
+            <Icon size={25} aria-hidden="true" />
+            <h3>{title}</h3>
+          </header>
+          {services === weekdayServices && (
+            <p className={styles.note}>
+              <Clock3 size={17} aria-hidden="true" />
+              All gatherings start at 6:00 PM
+            </p>
+          )}
+          <dl className={styles.list}>
+            {services.map(([when, name]) => (
+              <div key={name}>
+                <dt>{when}</dt>
+                <dd>{name}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  );
+}
