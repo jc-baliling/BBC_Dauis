@@ -359,18 +359,18 @@ body:has(.home-sheet) [data-slot="sheet-overlay"] {
   & .ministry-tiles article:nth-child(-n + 2) div {
     padding: 24px;
   }
-  & article:nth-child(n + 3) h3 {
+  & .ministry-tiles article:nth-child(n + 3) h3 {
     font-size: 18px;
   }
   & article h3 + p {
     margin-top: 8px;
   }
-  & article a:after {
+  & .ministry-tiles article a:after {
     content: "";
     position: absolute;
     inset: 0;
   }
-  & article a:hover {
+  & .ministry-tiles article a:hover {
     color: var(--bright);
   }
   & .totals {

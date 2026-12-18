@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, Play } from "lucide-react";
 import { useState } from "react";
@@ -13,10 +14,16 @@ import { TrackedAnchor, TrackedLink } from "@/components/tracked-link";
 import { church as c, nav, gospelLink } from "@/src/content/landing";
 
 function MenuLinks({ close }: { close: () => void }) {
+  const pathname = usePathname();
   return (
     <>
       {nav.map(([name, url]) => (
-        <Link key={name} href={url} onClick={close}>
+        <Link
+          key={name}
+          href={url}
+          aria-current={pathname === url ? "page" : undefined}
+          onClick={close}
+        >
           {name}
         </Link>
       ))}
@@ -26,18 +33,10 @@ function MenuLinks({ close }: { close: () => void }) {
       <Link href={gospelLink[1]} onClick={close}>
         {gospelLink[0]}
       </Link>
-      <TrackedAnchor
-        event="call_click"
-        href="tel:+63384275091"
-        onClick={close}
-      >
+      <TrackedAnchor event="call_click" href="tel:+63384275091" onClick={close}>
         {c.call}
       </TrackedAnchor>
-      <TrackedLink
-        event="directions_click"
-        href="/location"
-        onClick={close}
-      >
+      <TrackedLink event="directions_click" href="/location" onClick={close}>
         Directions
       </TrackedLink>
       <TrackedLink

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { ListenLiveButton } from "../player/ListenLiveButton";
 import { church as c } from "@/src/content/landing";
-export function RadioCard() {
+export function RadioCard({ detailed = false }: { detailed?: boolean } = {}) {
   return (
     <div className="station card">
       <Image
@@ -12,8 +12,11 @@ export function RadioCard() {
         alt=""
       />
       <div>
-        <p className="kicker">{c.frequency}</p>
+        <p className="kicker">
+          {detailed ? "Live Stream · 106.9 FM" : c.frequency}
+        </p>
         <h2>{c.station}</h2>
+        {detailed && <p>Tagbilaran City, Bohol</p>}
       </div>
       <ListenLiveButton className="pill">
         <Play fill="currentColor" />
