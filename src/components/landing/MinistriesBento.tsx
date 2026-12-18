@@ -15,13 +15,15 @@ export function MinistriesBento() {
         <div className="ministry-tiles">
           {m.cards.map((card) => (
             <article key={card.photo} className="card">
-              <Image
-                src={`/images/ministry-${card.photo}.jpg`}
-                width={800}
-                height={400}
-                sizes="(max-width:767px) 100vw, 50vw"
-                alt={card.title}
-              />
+              <span className="photo-frame">
+                <Image
+                  src={`/images/ministry-${card.photo}.jpg`}
+                  width={800}
+                  height={400}
+                  sizes="(max-width:767px) 100vw, 50vw"
+                  alt={card.title}
+                />
+              </span>
               <div>
                 {"label" in card && <p className="kicker">{card.label}</p>}
                 <h3>

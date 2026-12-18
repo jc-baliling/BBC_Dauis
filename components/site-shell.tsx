@@ -5,16 +5,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { trackChurchEvent } from "@/lib/analytics";
 
-import { MobileHeader } from "@/src/components/landing/PillHeader";
+import { MobileHeader } from "@/src/components/landing/MobileHeader";
 import { nav as links } from "@/src/content/landing";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => { const update = () => setScrolled(window.scrollY > 32); update(); window.addEventListener("scroll", update, { passive: true }); return () => window.removeEventListener("scroll", update); }, []);
-  const home = usePathname() === "/";
   return <>
     <MobileHeader />
-    {!home && <header className={`site-header ${scrolled ? "is-scrolled" : "is-top"}`}><div className="container header-inner"><Link href="/" className="brand"><span className="brand-mark">B</span><span>Bible Baptist Church<small>Dauis, Bohol</small></span></Link><nav className="desktop-nav" aria-label="Main navigation">{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav><Link onClick={()=>trackChurchEvent("plan_visit_click")} className="button button-white header-cta" href="/visit">Plan Your Visit</Link></div></header>}
+    <header className={`site-header ${scrolled ? "is-scrolled" : "is-top"}`}><div className="container header-inner"><Link href="/" className="brand"><span className="brand-mark">B</span><span>Bible Baptist Church<small>Dauis, Bohol</small></span></Link><nav className="desktop-nav" aria-label="Main navigation">{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav><Link onClick={()=>trackChurchEvent("plan_visit_click")} className="button button-white header-cta" href="/visit">Plan Your Visit</Link></div></header>
   </>
 }
 

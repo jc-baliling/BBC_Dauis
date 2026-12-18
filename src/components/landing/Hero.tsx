@@ -2,13 +2,11 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { TrackedLink } from "@/components/tracked-link";
 import { church as c } from "@/src/content/landing";
-import { PillHeader } from "./PillHeader";
 import { RadioCard } from "./RadioCard";
 export function Hero() {
   return (
     <section className="welcome">
       <div className="bounds">
-        <PillHeader />
         <div className="pair">
           <div className="stack opening">
             <p className="tag">{c.badge}</p>
@@ -29,15 +27,17 @@ export function Hero() {
             </div>
           </div>
           <div className="stack broadcast">
-            <Image
-              src="/images/hero-congregation.jpg"
-              width={2048}
-              height={1134}
-              sizes="(min-width:1024px) 528px, (min-width:800px) 736px, calc(100vw - 36px)"
-              loading="eager"
-              fetchPriority="high"
-              alt={c.photo}
-            />
+            <span className="photo-frame">
+              <Image
+                src="/images/hero-congregation.jpg"
+                width={2048}
+                height={1134}
+                sizes="(min-width:1024px) 528px, (min-width:800px) 736px, calc(100vw - 36px)"
+                loading="eager"
+                fetchPriority="high"
+                alt={c.photo}
+              />
+            </span>
             <RadioCard />
           </div>
         </div>

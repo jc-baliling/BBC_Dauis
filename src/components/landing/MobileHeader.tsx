@@ -12,7 +12,7 @@ import { ListenLiveButton } from "../player/ListenLiveButton";
 import { TrackedAnchor, TrackedLink } from "@/components/tracked-link";
 import { church as c, nav, gospelLink } from "@/src/content/landing";
 
-function MenuLinks({ close }: { close?: () => void }) {
+function MenuLinks({ close }: { close: () => void }) {
   return (
     <>
       {nav.map(([name, url]) => (
@@ -20,34 +20,26 @@ function MenuLinks({ close }: { close?: () => void }) {
           {name}
         </Link>
       ))}
-      {close && (
-        <Link href="/" onClick={close}>
-          Home
-        </Link>
-      )}
-      {close && (
-        <Link href={gospelLink[1]} onClick={close}>
-          {gospelLink[0]}
-        </Link>
-      )}
-      {close && (
-        <>
-          <TrackedAnchor
-            event="call_click"
-            href="tel:+63384275091"
-            onClick={close}
-          >
-            {c.call}
-          </TrackedAnchor>
-          <TrackedLink
-            event="directions_click"
-            href="/location"
-            onClick={close}
-          >
-            Directions
-          </TrackedLink>
-        </>
-      )}
+      <Link href="/" onClick={close}>
+        Home
+      </Link>
+      <Link href={gospelLink[1]} onClick={close}>
+        {gospelLink[0]}
+      </Link>
+      <TrackedAnchor
+        event="call_click"
+        href="tel:+63384275091"
+        onClick={close}
+      >
+        {c.call}
+      </TrackedAnchor>
+      <TrackedLink
+        event="directions_click"
+        href="/location"
+        onClick={close}
+      >
+        Directions
+      </TrackedLink>
       <TrackedLink
         className="pill"
         href="/visit"
@@ -57,23 +49,6 @@ function MenuLinks({ close }: { close?: () => void }) {
         {c.visit}
       </TrackedLink>
     </>
-  );
-}
-
-export function PillHeader() {
-  return (
-    <header className="pill-head">
-      <Link href="/" className="church-brand">
-        <span aria-hidden="true">B</span>
-        <div>
-          {c.name}
-          <small>{c.location}</small>
-        </div>
-      </Link>
-      <nav>
-        <MenuLinks />
-      </nav>
-    </header>
   );
 }
 
