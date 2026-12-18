@@ -12,4 +12,4 @@ export async function POST(request: Request) {
   }
   return Response.json({ ok: true, downloadUrl: "/downloads/your-new-life-in-christ.pdf" });
 }
-export async function GET() { return new Response("The church PDF has not been provided yet.", { status: 404 }); }
+export async function GET(request:Request) { return Response.redirect(new URL("/downloads/your-new-life-in-christ.pdf",request.url)); }

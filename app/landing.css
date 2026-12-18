@@ -1,0 +1,552 @@
+.landing,
+.home-sheet {
+  font:
+    400 15px/24px var(--font-worksans),
+    sans-serif;
+  color: var(--ink);
+  & :focus-visible {
+    outline: 3px solid var(--bright);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+  }
+  & :is(button, a) {
+    cursor: pointer;
+  }
+  & :is(h1, h2, h3, strong, nav, .pill, .church-brand, .tag, .kicker) {
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 600;
+  }
+  & nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 14px;
+  }
+  & nav a:not(.pill):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .pill {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    background: var(--bright);
+    color: white;
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+    width: fit-content;
+    transition: background 0.2s;
+  }
+  & .pill:hover {
+    background: var(--navy);
+  }
+  & .pill svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+.home-sheet[data-slot] {
+  background: white;
+  padding: 32px 20px;
+  z-index: 101;
+}
+.home-sheet nav {
+  align-items: start;
+  flex-direction: column;
+  margin-top: 24px;
+}
+body:has(.home-sheet) [data-slot="sheet-overlay"] {
+  z-index: 100;
+}
+.landing {
+  & .bounds {
+    max-width: 1152px;
+    margin: auto;
+    padding: 0 32px;
+  }
+  & section {
+    padding: 64px 0;
+  }
+  & .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: center;
+  }
+  & .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  & .split,
+  & .pill-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  & .card {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+  }
+  & h1 {
+    font-size: 48px;
+    line-height: 54px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-wrap: balance;
+  }
+  & h2 {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -1px;
+  }
+  & h3 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  & p {
+    color: var(--muted);
+  }
+  & .kicker,
+  & .tag {
+    color: var(--bright);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+  & .kicker + :is(h2, h3) {
+    margin-top: 8px;
+  }
+  & .white {
+    background: white;
+    color: var(--ink);
+  }
+  & .white:hover {
+    background: var(--wash);
+  }
+  & .outline-pill {
+    background: transparent;
+    border: 1px solid var(--line);
+  }
+  & .outline-pill:hover {
+    background: #ffffff20;
+  }
+  & .welcome {
+    border-bottom: 4px solid var(--accent);
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 16%)),
+      linear-gradient(
+        var(--hero-angle, 105deg),
+        rgb(1 58 99 / 94%),
+        rgb(1 58 99 / 79%) 43%,
+        rgb(1 79 134 / 46%)
+      ),
+      url("/images/hero.jpg");
+    background-size: cover;
+    background-position: center 55%;
+    color: white;
+    padding-top: 24px;
+  }
+  & .pill-head {
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    padding: 12px 24px;
+    box-shadow: 0 8px 24px #00000026;
+    margin-bottom: 48px;
+    flex-wrap: nowrap;
+  }
+  & .church-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  & .church-brand span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--bright);
+    color: white;
+    font-size: 22px;
+  }
+  & .church-brand small {
+    display: block;
+    font: 400 13px/18px var(--font-worksans);
+    color: var(--muted);
+  }
+  & .pill-head button {
+    display: none;
+  }
+  & .tag {
+    background: var(--pale);
+    color: var(--navy);
+    border-radius: 999px;
+    width: fit-content;
+    padding: 8px 16px;
+    text-transform: none;
+    letter-spacing: 0.35px;
+  }
+  & .intro {
+    max-width: 480px;
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--mist);
+  }
+  & .broadcast {
+    gap: 16px;
+  }
+  & .broadcast > img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 24px;
+    background: var(--mist);
+  }
+  & .station {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+  }
+  & .station img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+  }
+  & .station button {
+    margin-left: auto;
+  }
+  & .station h2 {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: normal;
+    margin-top: 2px;
+  }
+  & #schedule .pair {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  & .timetable {
+    gap: 24px;
+  }
+  & [role="tablist"] {
+    display: flex;
+    padding: 4px;
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    height: auto;
+  }
+  & [role="tab"] {
+    font: 600 14px/20px var(--font-inter);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    height: auto;
+  }
+  & [aria-selected="true"] {
+    background: var(--bright);
+    color: white;
+  }
+  & [role="tabpanel"] {
+    animation: panel-in 0.2s ease-out;
+  }
+  & .meeting {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    font-size: 16px;
+  }
+  & .meeting + .meeting,
+  & .lines div + div {
+    border-top: 1px solid var(--line);
+  }
+  & .meeting span {
+    width: 96px;
+    flex: none;
+    text-align: center;
+    background: var(--soft);
+    color: var(--bright);
+    border-radius: 6px;
+    padding: 6px 0;
+    font: 600 14px/20px var(--font-inter);
+  }
+  & .meeting p {
+    margin-left: auto;
+    font-size: 14px;
+  }
+  & .newcomers {
+    background: var(--wash);
+    padding: 32px;
+    gap: 20px;
+  }
+  & .newcomers h3 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  & .tip {
+    display: flex;
+    gap: 14px;
+  }
+  & .tip svg {
+    border: 1px solid var(--accent);
+    width: 36px;
+    height: 36px;
+    flex: none;
+    background: white;
+    padding: 8px;
+    border-radius: 10px;
+    color: var(--bright);
+  }
+  & #ministries {
+    background: var(--wash);
+  }
+  & .split > p {
+    max-width: 380px;
+  }
+  & .ministry-tiles {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 32px;
+  }
+  & article {
+    overflow: hidden;
+  }
+  & .ministry-tiles article {
+    grid-column: span 2;
+    position: relative;
+  }
+  & .ministry-tiles article:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  & article img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    background: var(--mist);
+  }
+  & article:nth-child(-n + 2) img {
+    height: 200px;
+  }
+  & .ministry-tiles article div {
+    padding: 20px;
+  }
+  & .ministry-tiles article:nth-child(-n + 2) div {
+    padding: 24px;
+  }
+  & article:nth-child(n + 3) h3 {
+    font-size: 18px;
+  }
+  & article h3 + p {
+    margin-top: 8px;
+  }
+  & article a:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  & article a:hover {
+    color: var(--bright);
+  }
+  & .totals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+  & .totals div {
+    background: var(--wash);
+    padding: 20px 4px;
+    border-radius: 18px;
+  }
+  & .totals b {
+    display: block;
+    color: var(--navy);
+    font: 700 36px/44px var(--font-inter);
+  }
+  & .study {
+    background: var(--bright);
+    padding: 40px;
+    color: white;
+    gap: 16px;
+    border: none;
+  }
+  & .study h2 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  & .study p {
+    color: var(--mist);
+  }
+  & .study form {
+    background: white;
+    border-radius: 16px;
+    color: var(--ink);
+    padding: 16px;
+    margin: 0;
+  }
+  & .study form p {
+    color: var(--ink);
+  }
+  & .hello {
+    background: var(--wash);
+  }
+  & .hello .white {
+    border: 1px solid var(--line);
+  }
+  & .lines {
+    padding: 24px;
+  }
+  & .lines div {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    gap: 8px;
+  }
+  & .lines a {
+    color: var(--bright);
+    font-weight: 600;
+  }
+  & footer {
+    background: var(--navy);
+    color: var(--mist);
+    padding: 32px 0;
+  }
+  & footer .church-brand {
+    color: white;
+  }
+  & footer nav {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  & footer p {
+    color: inherit;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .landing .welcome {
+    --hero-angle: 180deg;
+  }
+  .landing {
+    & .pill-head nav {
+      display: none;
+    }
+    & .pill-head button {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+    }
+    & .pair,
+    & #schedule .pair {
+      grid-template-columns: 1fr;
+    }
+    & .broadcast > img {
+      height: clamp(210px, 50vw, 320px);
+    }
+    & .bounds {
+      max-width: 800px;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .landing {
+    & .bounds {
+      padding: 0 18px;
+    }
+    & section {
+      padding: 40px 0;
+    }
+    & .pill-head {
+      padding: 8px 12px;
+      margin-bottom: 32px;
+      gap: 4px;
+    }
+    & .church-brand {
+      font-size: 14px;
+      gap: 8px;
+    }
+    & h1 {
+      font-size: 30px;
+      line-height: 36px;
+    }
+    & h2,
+    & .study h2 {
+      font-size: 26px;
+      line-height: 32px;
+    }
+    & .station {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    & .station .pill {
+      width: 100%;
+    }
+    & .pill {
+      padding: 12px 16px;
+    }
+    & .meeting {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 12px;
+      padding: 14px;
+      font-size: 14px;
+    }
+    & .meeting span {
+      grid-row: span 2;
+    }
+    & .meeting p {
+      margin-left: 0;
+    }
+    & .newcomers,
+    & .lines,
+    & .study {
+      padding: 20px;
+    }
+    & .ministry-tiles {
+      display: flex;
+      flex-direction: column;
+    }
+    & .totals {
+      gap: 8px;
+    }
+    & footer {
+      padding-bottom: calc(100px + env(safe-area-inset-bottom));
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing [role="tabpanel"] {
+    animation: none;
+  }
+}

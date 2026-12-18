@@ -3,11 +3,11 @@
 import { useState } from "react";
 
 const images = [
-  { src: "/img/YP.jpg", title: "A.B.L.E.Youth Fellowship", alt: "Young people gathered outdoors for a youth fellowship." },
-  { src: "/img/anchor.jpg", title: "Anchor Radio 106.9 FM", alt: "The broadcast arm of the church, sending preaching, gospel music and Bible teaching accross Bohol and online." },
-  { src: "/img/onpoint.jpg", title: "On Point Media", alt: "Our media ministry producing video, audio and online content that carries the gospel." },
-  { src: "/img/ebc.jpg", title: "Extension Bible Class", alt: "Teaching Children the Unchanging Word" },
-  { src: "/img/campus.jpg", title: "A.B.L.E. Campus Ministry", alt: "Declaring the Good News of Jesus to the Next Generation of Leaders" },
+  { src: "/images/ministry-youth.jpg", title: "A.B.L.E.Youth Fellowship", alt: "Young people gathered outdoors for a youth fellowship." },
+  { src: "/images/ministry-radio.jpg", title: "Anchor Radio 106.9 FM", alt: "The broadcast arm of the church, sending preaching, gospel music and Bible teaching accross Bohol and online." },
+  { src: "/images/ministry-media.jpg", title: "On Point Media", alt: "Our media ministry producing video, audio and online content that carries the gospel." },
+  { src: "/images/ministry-bible-class.jpg", title: "Extension Bible Class", alt: "Teaching Children the Unchanging Word" },
+  { src: "/images/ministry-campus.jpg", title: "A.B.L.E. Campus Ministry", alt: "Declaring the Good News of Jesus to the Next Generation of Leaders" },
   { src: "https://images.unsplash.com/photo-1682407186023-12c70a4a35e0?auto=format&fit=crop&w=1470&q=80", title: "A view of nature", alt: "A view of nature" },
 ];
 

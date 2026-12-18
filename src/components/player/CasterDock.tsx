@@ -33,7 +33,7 @@ export function CasterDockProvider({ children }: { children: React.ReactNode }) 
         publictoken: token,
         channelid: channel,
         theme: "light",
-        color: "2563EB",
+        color: "014F86",
         rendered: "false",
       });
       for (const label of ["Shoutcast Hosting", "Stream Hosting", "Radio Server Hosting"]) {

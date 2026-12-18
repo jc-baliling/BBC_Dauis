@@ -6,7 +6,7 @@
       style={{
         backgroundSize: "40px 40px",
         backgroundImage:
-          "linear-gradient(to right, #e4e4e7 1px, transparent 1px), linear-gradient(to bottom, #e4e4e7 1px, transparent 1px)",
+          "linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px)",
         maskImage: "radial-gradient(ellipse at center, black 20%, transparent)",
       }}
     />
