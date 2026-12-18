@@ -1,0 +1,238 @@
+.landing.faith-page {
+  & .faith-hero,
+  & .invitation {
+    background: var(--navy);
+    color: var(--background);
+    text-align: center;
+    padding-block: 64px;
+  }
+  & .faith-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-top: 145px;
+  }
+  & .faith-hero > img {
+    z-index: -2;
+    object-fit: cover;
+    object-position: 65% 63%;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: hero-drift 18s ease-in-out infinite alternate;
+    }
+  }
+  & .faith-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--navy) 97%, transparent),
+      color-mix(in srgb, var(--bright) 83%, transparent)
+    );
+  }
+  & .stack.bounds {
+    align-items: center;
+    max-width: 960px;
+  }
+  & .faith-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: var(--bright);
+    padding: 9px 16px;
+    font: 600 14px/20px var(--font-inter);
+    color: var(--background);
+  }
+  & h1 {
+    font-size: 56px;
+    line-height: 62px;
+    letter-spacing: -1.2px;
+  }
+  & .intro {
+    max-width: 672px;
+  }
+  & .actions {
+    justify-content: center;
+    gap: 12px;
+  }
+  & .faith-hero .pill {
+    padding-inline: 18px;
+  }
+  & .manuscript {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 48px;
+    padding-block: 64px;
+  }
+  & .manuscript h2 {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.4px;
+  }
+  & .chapter-index {
+    position: sticky;
+    top: 104px;
+    max-height: calc(100dvh - 124px);
+    overflow: auto;
+    display: grid;
+    gap: 20px;
+    background: var(--soft);
+    padding: 24px;
+  }
+  & .chapter-index nav {
+    display: grid;
+    gap: 10px;
+  }
+  & .chapter-index a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 14px/20px var(--font-inter);
+    color: var(--bright);
+  }
+  & .chapter-index nav a {
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--background);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--navy);
+    transition:
+      color 0.2s,
+      box-shadow 0.2s;
+  }
+  & .chapter-index small {
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  & .chapter-index [aria-current="true"] {
+    box-shadow: inset 4px 0 var(--bright);
+    color: var(--bright);
+  }
+  & .pastor {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: grid;
+    gap: 8px;
+  }
+  & .pastor a:hover {
+    text-decoration: underline;
+  }
+  & .chapters {
+    display: grid;
+    gap: 48px;
+  }
+  & .chapters section {
+    padding: 0;
+    scroll-margin-top: 110px;
+  }
+  & .chapters header {
+    margin-bottom: 16px;
+  }
+  & .chapters .card {
+    border-radius: 18px;
+  }
+  & .chapters .featured {
+    padding: 24px;
+    border-left: 4px solid var(--bright);
+  }
+  & .featured p {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--ink);
+    margin-top: 12px;
+  }
+  & #chapter-church .featured {
+    background: var(--wash);
+  }
+  & .chapters li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+    padding: 24px;
+  }
+  & .chapters li + li {
+    border-top: 1px solid var(--line);
+  }
+  & .chapters li span {
+    font: 600 24px/30px var(--font-inter);
+    color: var(--bright);
+  }
+  & .chapters li h3 {
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 6px;
+  }
+  & .invitation .stack {
+    gap: 16px;
+  }
+  & .invitation p {
+    color: var(--mist);
+    max-width: 576px;
+  }
+  & footer {
+    border-top: 1px solid var(--accent);
+  }
+  & footer .church-brand span {
+    background: var(--background);
+    color: var(--navy);
+  }
+  @media (max-width: 1023px) {
+    & .faith-hero {
+      padding-top: 112px;
+    }
+    & .manuscript {
+      grid-template-columns: 1fr;
+    }
+    & .chapter-index {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+    & .chapters section {
+      scroll-margin-top: 92px;
+    }
+  }
+  @media (max-width: 767px) {
+    & h1 {
+      font-size: 36px;
+      line-height: 42px;
+    }
+    & .faith-badge {
+      font-size: 12px;
+      padding-inline: 12px;
+    }
+    & .faith-hero .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 8px;
+    }
+    & .faith-hero .pill {
+      font-size: 13px;
+      white-space: normal;
+      width: 100%;
+      height: 100%;
+      padding: 10px 6px;
+    }
+    & .manuscript {
+      padding-block: 40px;
+    }
+    & .chapters li,
+    & .chapters .featured,
+    & .chapter-index {
+      padding: 18px;
+    }
+    & .chapters li {
+      grid-template-columns: 32px 1fr;
+      gap: 8px;
+    }
+    & .chapter-index nav a {
+      padding-inline: 12px;
+    }
+  }
+}

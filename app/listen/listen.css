@@ -172,28 +172,6 @@
   & .connect .white {
     border: 1px solid var(--line);
   }
-  & .station-footer {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 32px;
-  }
-  & .station-footer :is(div, nav) {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    gap: 8px;
-    font-size: 14px;
-  }
-  & .station-footer p {
-    margin: 0;
-    max-width: 310px;
-  }
-  & .station-footer strong {
-    color: white;
-  }
-  & footer {
-    padding-block: 48px calc(48px + env(safe-area-inset-bottom));
-  }
   @media (hover: hover) {
     & .show-card:hover {
       box-shadow: 0 10px 26px rgb(1 58 99 / 12%);
@@ -220,17 +198,10 @@
     & .tune-grid article {
       padding: 18px;
     }
-    & .station-footer {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    & .station-footer > :first-child {
-      grid-column: 1/-1;
-    }
   }
   @media (max-width: 767px) {
     & .program-grid,
-    & .tune-grid,
-    & .station-footer {
+    & .tune-grid {
       grid-template-columns: 1fr;
       grid-auto-rows: auto;
       gap: 16px;

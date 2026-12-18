@@ -13,7 +13,7 @@ export function ListenHero() {
             <span aria-hidden="true">● </span>On Air · 106.9 FM · Tagbilaran
             City
           </p>
-          <h1>The best Christian music in Bohol, streaming live.</h1>
+          <h1>The best choice of sound christian music, streaming live.</h1>
           <p className="intro">
             The radio ministry of Bible Baptist Church in Dauis, broadcasting
             across Bohol on 106.9FM and streaming online for Boholanos anywhere

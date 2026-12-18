@@ -1,5 +1,37 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { beliefBodyPlaceholder, beliefPlaceholders } from "@/src/content/placeholders";
-export const metadata: Metadata = { title: "What We Believe" };
-export default function Beliefs() { return <><section className="page-hero ocean-hero"><div className="container"><p className="eyebrow light">OUR FOUNDATION</p><h1>What We Believe</h1><p>Our Statement of Faith will be shared here.</p></div></section><section className="content-section"><div className="container belief-list">{beliefPlaceholders.map((item,index)=><details className="belief-item" key={index}><summary>{item}</summary><p>{beliefBodyPlaceholder}</p></details>)}<Link className="button button-primary" href="/visit">Visit Us This Sunday</Link></div></section></> }
+import { BeliefsHero } from "@/src/components/beliefs/BeliefsHero";
+import { ChapterIndex } from "@/src/components/beliefs/ChapterIndex";
+import { ChapterSection } from "@/src/components/beliefs/ChapterSection";
+import { InvitationBand } from "@/src/components/beliefs/InvitationBand";
+import { FaithPage } from "@/src/components/beliefs/FaithPage";
+import { LandingFooter } from "@/src/components/landing/LandingFooter";
+import { chapters } from "@/src/content/beliefs";
+import "./beliefs.css";
+
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "What We Believe – Statement of Faith | Bible Baptist Church Dauis",
+  },
+  description:
+    "Read the nine articles of faith of Bible Baptist Church in Dauis, Bohol, on the Scriptures, Jesus Christ, salvation, baptism and the local church.",
+};
+export default function Beliefs() {
+  return (
+    <FaithPage>
+      <BeliefsHero />
+      <div className="bounds">
+        <div className="manuscript">
+          <ChapterIndex />
+          <div className="chapters">
+            {chapters.map((chapter) => (
+              <ChapterSection key={chapter.id} chapter={chapter} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <InvitationBand />
+      <LandingFooter detailed />
+    </FaithPage>
+  );
+}
