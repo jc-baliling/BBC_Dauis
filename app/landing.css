@@ -453,19 +453,70 @@ body:has(.home-sheet) [data-slot="sheet-overlay"] {
     opacity: 0;
   }
 }
+.mobile-page-header {
+  display: none;
+}
 @media (max-width: 1023px) {
+  .site-header {
+    display: none;
+  }
+  .mobile-page-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    display: block;
+    background: white;
+    box-shadow: 0 2px 12px #013a6320;
+    padding-top: env(safe-area-inset-top);
+  }
+  .mobile-radio {
+    max-width: 800px;
+    margin: auto;
+    padding: 10px clamp(10px, 3vw, 24px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--navy);
+    font:
+      700 clamp(13px, 3.9vw, 17px)/1.35 var(--font-inter),
+      sans-serif;
+  }
+  .mobile-radio span {
+    display: block;
+    color: var(--bright);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .mobile-radio button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .mobile-listen {
+    margin-left: auto;
+    gap: 6px;
+    background: var(--bright);
+    color: white;
+    border-radius: 999px;
+    padding: 0 clamp(10px, 3vw, 20px);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .mobile-listen:hover {
+    background: var(--navy);
+  }
   .landing .welcome {
     --hero-angle: 180deg;
+    padding-top: calc(96px + env(safe-area-inset-top));
   }
   .landing {
-    & .pill-head nav {
+    & .pill-head,
+    & .broadcast .station {
       display: none;
-    }
-    & .pill-head button {
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
     }
     & .pair,
     & #schedule .pair {
@@ -487,11 +538,7 @@ body:has(.home-sheet) [data-slot="sheet-overlay"] {
     & section {
       padding: 40px 0;
     }
-    & .pill-head {
-      padding: 8px 12px;
-      margin-bottom: 32px;
-      gap: 4px;
-    }
+
     & .church-brand {
       font-size: 14px;
       gap: 8px;
@@ -505,13 +552,7 @@ body:has(.home-sheet) [data-slot="sheet-overlay"] {
       font-size: 26px;
       line-height: 32px;
     }
-    & .station {
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    & .station .pill {
-      width: 100%;
-    }
+
     & .pill {
       padding: 12px 16px;
     }
@@ -541,7 +582,7 @@ body:has(.home-sheet) [data-slot="sheet-overlay"] {
       gap: 8px;
     }
     & footer {
-      padding-bottom: calc(100px + env(safe-area-inset-bottom));
+      padding-bottom: calc(32px + env(safe-area-inset-bottom));
     }
   }
 }

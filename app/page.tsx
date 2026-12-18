@@ -7,7 +7,6 @@ import { GospelCard } from "@/src/components/landing/GospelCard";
 import { VisitHub } from "@/src/components/landing/VisitHub";
 import { LandingFooter } from "@/src/components/landing/LandingFooter";
 import { Landing } from "@/src/components/landing/Landing";
-import "./landing.css";
 export default function Home() {
   return (
     <Landing>

@@ -33,11 +33,12 @@ export const nav = [
   ["Beliefs", "/beliefs"],
   ["Contact", "/contact"],
 ] as const;
+export const gospelLink = ["Bible Way to Heaven", "/gospel"] as const;
 export const footerLinks = [
   nav[0],
   nav[1],
   ["Ministries", "#ministries"],
-  ["Bible Way to Heaven", "/gospel"],
+  gospelLink,
   ["Anchor Radio on Facebook", "https://www.facebook.com/anchorradio1069fm"],
 ] as const;
 export const phones = [
