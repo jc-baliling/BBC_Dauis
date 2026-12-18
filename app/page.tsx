@@ -2,14 +2,14 @@ import GridBackground from "@/src/components/grid-background-demo";
 import { SupportedMissions } from "@/components/supported-missions";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Radio } from "lucide-react";
-import { PlayRadio } from "@/components/site-shell";
+import { ArrowRight, Play, Radio } from "lucide-react";
+import { ListenLiveButton } from "@/src/components/player/ListenLiveButton";
 import { ServiceTimes } from "@/components/service-times";
 import { TrackedAnchor, TrackedLink } from "@/components/tracked-link";
 import { FeaturedImageGallery } from "@/components/featured-image-gallery";
 export default function Home() { return <>
-  <section className="hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow light">BIBLE BAPTIST CHURCH, BOHOL, PHILIPPINES</p><h1>Striving together for the faith of the gospel.</h1><p className="hero-lede">Join us Sundays at 9:30 AM in Totolan, Dauis, or listen live on Anchor Radio 106.9FM.</p><div className="hero-actions"><TrackedLink event="plan_visit_click" className="button button-white" href="/visit">Plan Your Visit <ArrowRight/></TrackedLink><Link className="button button-outline-light" href="/listen">Listen Live <Radio/></Link></div></div></div></section>
-  <section className="content-section player-overlap"><div className="container"><div className="home-player"><div className="home-player-brand"><Image src="/img/anchor-radio-logo.png" alt="Anchor Radio 106.9FM logo" width={180} height={150} sizes="(max-width: 760px) 150px, 180px" className="home-player-logo"/><span>Bible Baptist Church · Dauis</span></div><div className="home-player-control"><PlayRadio/></div></div></div></section>
+  <section className="hero"><div className="container hero-grid"><div className="hero-copy"><p className="eyebrow light">BIBLE BAPTIST CHURCH, BOHOL, PHILIPPINES</p><h1>Striving together for the faith of the gospel.</h1><p className="hero-lede">Join us Sundays at 9:30 AM in Totolan, Dauis, or listen live on Anchor Radio 106.9FM.</p><div className="hero-actions"><TrackedLink event="plan_visit_click" className="button button-white" href="/visit">Plan Your Visit <ArrowRight/></TrackedLink><ListenLiveButton className="button button-outline-light">Listen Live <Radio/></ListenLiveButton></div></div></div></section>
+  <section className="content-section player-overlap"><div className="container"><div className="home-player"><div className="home-player-brand"><Image src="/img/anchor-radio-logo.png" alt="Anchor Radio 106.9FM logo" width={180} height={150} sizes="(max-width: 760px) 150px, 180px" className="home-player-logo"/></div><div className="home-player-control"><p className="eyebrow">On Air · 106.9 FM</p><h2>Anchor Radio Live</h2><ListenLiveButton className="button caster-live"><Play fill="currentColor"/>Listen Live</ListenLiveButton></div></div></div></section>
   <section className="content-section relative isolate bg-white">
     <GridBackground />
     <div className="container">
