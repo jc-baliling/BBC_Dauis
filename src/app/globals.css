@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @config "../../tailwind.config.ts";
+.submission-guard { display: grid; gap: 12px; min-width: 0; line-height: 1.45; }
+form .submission-guard label { display: flex; align-items: flex-start; gap: 8px; }
+form .submission-guard input[type="checkbox"] {
+  width: 18px; height: 18px; margin: 1px 0 0; padding: 0; flex: none;
+}
 :root {
   --navy: #013a63;
   --bright: #014f86;

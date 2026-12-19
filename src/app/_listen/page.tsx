@@ -37,7 +37,7 @@ export default function Listen() {
       <LandingFooter detailed />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(station) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(station).replace(/</g, "\\u003c") }}
       />
     </ListenPage>
   );

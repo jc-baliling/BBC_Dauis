@@ -2,10 +2,8 @@ import { Equalizer } from "../../player/Equalizer";
 import { PlayerStatusText } from "../../player/PlayerStatusText";
 import { VolumeControl } from "../../player/VolumeControl";
 import Image from "next/image";
-import { existsSync } from "node:fs";
-
 import { station } from "@/src/content/radio";
-import team from "../../../../public/images/ministry-radio.jpg";
+import studioPhoto from "../../../../public/images/hero.jpeg";
 import { Emblem } from "../Shared";
 import { PlayLiveButton } from "../../player/PlayLiveButton";
 export function ConsoleCardMobile() {
@@ -13,11 +11,7 @@ export function ConsoleCardMobile() {
     <div className="mobile-console">
       <div className="mobile-frequency">
         <Image
-          src={
-            existsSync("public/images/console.jpg")
-              ? "/images/console.jpg"
-              : team
-          }
+          src={studioPhoto}
           fill
           sizes="(min-width:672px) 632px, 100vw"
           alt="Anchor Radio broadcast studio"

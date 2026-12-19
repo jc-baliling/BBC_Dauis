@@ -12,20 +12,20 @@ import { EncryptedText } from "../ui/encrypted-text";
 import { Emblem, PlayButton } from "./Shared";
 import { existsSync } from "node:fs";
 import studio from "../../../public/img/listen-bg.webp";
-import team from "../../../public/images/ministry-radio.jpg";
+import studioPhoto from "../../../public/images/hero.jpeg";
 
 
 export function RadioConsole({
-  showTeamPhoto = false,
+  showStudioPhoto = false,
 }: {
-  showTeamPhoto?: boolean;
+  showStudioPhoto?: boolean;
 }) {
   return (
     <div className="ar-deck">
-      {showTeamPhoto ? (
+      {showStudioPhoto ? (
         <Image
-          src={team}
-          alt="The Anchor Radio team gathered around the studio mixing desk"
+          src={studioPhoto}
+          alt="Anchor Radio broadcast studio"
           className="w-full h-auto"
           sizes="(min-width: 1152px) 435px, (min-width: 1024px) 38vw, 100vw"
           loading="lazy"
@@ -111,7 +111,7 @@ export function ListenHero() {
             </div>
           </div>
           <div className="hidden lg:block lg:col-span-5">
-            <RadioConsole showTeamPhoto />
+            <RadioConsole showStudioPhoto />
           </div>
         </div>
       </section>

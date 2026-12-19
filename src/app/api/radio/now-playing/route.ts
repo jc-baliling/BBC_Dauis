@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const response = await fetch(
       `https://www.radiojar.com/api/stations/${station}/now_playing/`,
-      { next: { revalidate: 15 }, signal: AbortSignal.timeout(5000) },
+      { next: { revalidate: 15 }, signal: AbortSignal.timeout(5000), redirect: "error" },
     );
     if (!response.ok) return Response.json(empty);
     const data = await response.json();

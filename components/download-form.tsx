@@ -5,6 +5,8 @@ import { downloadSchema } from "@/src/content/schemas";
 import { z } from "zod";
 import { toast } from "sonner";
 import { trackChurchEvent } from "@/lib/analytics";
+import { SubmissionGuard } from "./submission-guard";
+import { useWatch } from "react-hook-form";
 
 type Values = z.input<typeof downloadSchema>;
 export function DownloadForm() {
@@ -12,7 +14,8 @@ export function DownloadForm() {
     resolver: zodResolver(downloadSchema),
     defaultValues: { name: "", phone: "", website: "" },
   });
-  const download = async (values?: Values) => {
+  const [name, phone] = useWatch({ control: form.control, name: ["name", "phone"] });
+  const download = async (values?: Values, consent = false) => {
     try {
       const file = await fetch("/downloads/your-new-life-in-christ.pdf");
       if (
@@ -25,7 +28,7 @@ export function DownloadForm() {
         const response = await fetch("/api/download", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify(values),
+          body: JSON.stringify({ ...values, consent }),
         });
         if (!response.ok) throw new Error((await response.json()).error);
       }
@@ -46,12 +49,15 @@ export function DownloadForm() {
   return (
     <form
       className="church-form download-form"
-      onSubmit={form.handleSubmit(download)}
+      method="post"
+      onSubmit={form.handleSubmit((values, event) =>
+        download(values, new FormData(event?.target).has("consent")))}
     >
       <p>Get the free Your New Life In Christ guide.</p>
       <label>
         Name (optional)
-        <input {...form.register("name")} autoComplete="name" maxLength={100} />
+        <input {...form.register("name")} autoComplete="name" maxLength={80} />
+        <small>{form.formState.errors.name?.message}</small>
       </label>
       <label>
         Phone (optional)
@@ -59,14 +65,16 @@ export function DownloadForm() {
           {...form.register("phone")}
           type="tel"
           autoComplete="tel"
-          maxLength={40}
+          maxLength={24}
         />
+        <small>{form.formState.errors.phone?.message}</small>
       </label>
       <label className="honeypot" aria-hidden="true">
         Leave this field empty
         <input {...form.register("website")} tabIndex={-1} autoComplete="off" />
       </label>
-      <button className="button button-primary" type="submit">
+      {(name || phone) && <SubmissionGuard action="download" />}
+      <button className="button button-primary" type="submit" disabled={form.formState.isSubmitting}>
         Download Free PDF
       </button>
       <button

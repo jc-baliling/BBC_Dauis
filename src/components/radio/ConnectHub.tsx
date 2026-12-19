@@ -1,10 +1,13 @@
 "use client";
 import { station } from "@/src/content/radio";
+import { SubmissionGuard, verification } from "@/components/submission-guard";
+import { submissions } from "@/src/content/schemas";
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
 import { SectionLabel, Call, Social } from "./Shared";
 export function ConnectHub({ standalone = false }) {
+  const [attempt, setAttempt] = useState(0);
   const [pending, setPending] = useState(false),
     [error, setError] = useState(""),
     [sent, setSent] = useState(false);
@@ -16,10 +19,17 @@ export function ConnectHub({ standalone = false }) {
     setError("");
     setSent(false);
     try {
+      const fields = {
+        ...Object.fromEntries(new FormData(form)), ...verification(form),
+      };
+      if (!submissions.requests.safeParse(fields).success) {
+        setError("Please check your name, message and consent.");
+        return;
+      }
       const response = await fetch("/api/requests", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(fields),
       });
       if (!response.ok) {
         const message = (await response.json()).error;
@@ -30,11 +40,12 @@ export function ConnectHub({ standalone = false }) {
       form.reset();
       setSent(true);
       toast.success(success);
-    } catch {
-      const message = "Could not reach the studio. Please try again.";
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Please try again.";
       setError(message);
       toast.error(message);
     } finally {
+      setAttempt(value => value + 1);
       setPending(false);
     }
   }
@@ -47,7 +58,7 @@ export function ConnectHub({ standalone = false }) {
           Share a note with our broadcast team in {station.city}. We read
           listener requests live on the air.
         </p>
-        <form className="grid lg:grid-cols-2 gap-4" onSubmit={submit}>
+        <form className="grid lg:grid-cols-2 gap-4" method="post" onSubmit={submit}>
           <input
             type="text"
             name="website"
@@ -87,6 +98,7 @@ export function ConnectHub({ standalone = false }) {
               aria-describedby="ar-error"
             />
           </label>
+          <SubmissionGuard action="requests" key={attempt} />
           <button disabled={pending} className="ar-btn">
             <Send size={17} />
             {pending ? "Sending…" : "Send to Studio"}
