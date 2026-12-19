@@ -81,5 +81,5 @@ export const station = {
   city: "Dauis, Bohol",
   hotline: contactNumber,
   facebook,
-  tagline: "The Best Choice of Sound Christian Music",
+  tagline: "Your Best Choice of Sound Christian Music",
 };
