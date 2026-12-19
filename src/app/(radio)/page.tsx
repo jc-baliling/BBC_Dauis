@@ -16,11 +16,11 @@ const home = pageMeta(
 );
 
 const preview = {
-  url: "https://www.anchor1069fm.org/images/anchor-radio-share.jpg",
-  width: 1200,
-  height: 630,
+  url: "https://www.anchor1069fm.org/images/anchor-share-final.jpg",
+  width: 2048,
+  height: 2048,
   type: "image/jpeg",
-  alt: `${station.name} studio in ${station.city} — ${station.tagline}`,
+  alt: `${station.name} logo on a blue background`,
 };
 
 export const metadata = {
