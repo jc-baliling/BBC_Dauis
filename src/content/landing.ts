@@ -28,12 +28,12 @@ export const church = {
   download: "Download Free PDF",
 } as const;
 export const nav = [
-  ["Visit", "/visit"],
-  ["Listen", "/listen"],
-  ["Beliefs", "/beliefs"],
-  ["Contact", "/contact"],
+  ["Visit", "/church/visit"],
+  ["Listen", "/"],
+  ["Beliefs", "/church/beliefs"],
+  ["Contact", "/church/contact"],
 ] as const;
-export const gospelLink = ["Bible Way to Heaven", "/gospel"] as const;
+export const gospelLink = ["Bible Way to Heaven", "/church/gospel"] as const;
 export const footerLinks = [
   nav[0],
   nav[1],

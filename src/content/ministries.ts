@@ -15,7 +15,7 @@ export const ministries = {
       label: "Broadcast Ministry",
       title: "Anchor Radio 106.9 FM",
       body: "Sharing Christ-centered preaching, hymns, and daily encouragement across Bohol.",
-      href: "/listen",
+      href: "/",
     },
     {
       photo: "media",
