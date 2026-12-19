@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
         destination: "/church/" + path,
         permanent: true,
       })),
+      ...[
+        "/church-history",
+        "/church/history",
+        "/history",
+        "/index.php/church-history",
+        "/index.php/our-history",
+      ].map((source) => ({ source, destination: "/about", permanent: true })),
       { source: "/listen", destination: "/", permanent: true },
       { source: "/onboarding", destination: "/church", permanent: true },
       {

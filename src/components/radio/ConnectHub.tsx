@@ -1,4 +1,5 @@
 "use client";
+import { station } from "@/src/content/radio";
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { toast } from "sonner";
@@ -43,7 +44,7 @@ export function ConnectHub({ standalone = false }) {
         <SectionLabel>Listener Interaction</SectionLabel>
         {!standalone && <h2>Send a Song Dedication or Prayer Request</h2>}
         <p>
-          Share a note with our broadcast team in Tagbilaran City. We read
+          Share a note with our broadcast team in {station.city}. We read
           listener requests live on the air.
         </p>
         <form className="grid lg:grid-cols-2 gap-4" onSubmit={submit}>
@@ -102,8 +103,8 @@ export function ConnectHub({ standalone = false }) {
         <SectionLabel>Direct Studio Line</SectionLabel>
         <h3>Call Anchor Radio 106.9FM</h3>
         <p>
-          Speak directly with our on-air team in Tagbilaran City for live
-          prayer, dedications, or broadcast inquiries.
+          Speak directly with our on-air team in {station.city} for live prayer,
+          dedications, or broadcast inquiries.
         </p>
         <Call />
         <Social>Follow on Facebook</Social>

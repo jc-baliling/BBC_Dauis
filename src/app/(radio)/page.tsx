@@ -9,7 +9,9 @@ import { pageMeta } from "@/src/components/radio/Shared";
 export const metadata = pageMeta(
   station.name,
   station.tagline +
-    ". Stream live 24/7 from Tagbilaran City, explore the weekly lineup and send requests.",
+    ". Stream live 24/7 from " +
+    station.city +
+    ". Explore the weekly lineup and send requests.",
 );
 
 export default function Home() {

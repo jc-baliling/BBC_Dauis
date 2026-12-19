@@ -1,3 +1,4 @@
+import { station } from "@/src/content/radio";
 import { SectionLabel, PlayButton, Social } from "./Shared";
 export function TuneInCards({ standalone = false }) {
   return (
@@ -14,8 +15,8 @@ export function TuneInCards({ standalone = false }) {
             <SectionLabel>01 · FM Dial</SectionLabel>
             <h3>106.9 FM Across Bohol</h3>
             <p>
-              Tune any car, home, or portable FM radio to 106.9 from Tagbilaran
-              City to every town in Bohol.
+              Tune any car, home, or portable FM radio to 106.9 FM to hear our
+              broadcasts from {station.city}.
             </p>
           </article>
           <article className="ar-box">

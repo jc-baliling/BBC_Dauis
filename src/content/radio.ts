@@ -77,9 +77,8 @@ export const phoneLink = "tel:09999622239";
 export const station = {
   name: "Anchor Radio 106.9FM",
   frequency: "106.9 FM",
-  city: "Tagbilaran City, Bohol",
+  city: "Dauis, Bohol",
   hotline,
   facebook,
   tagline: "The best Christian music in Bohol",
 };
-export const historyText = "[Short history: year started, coverage area]";

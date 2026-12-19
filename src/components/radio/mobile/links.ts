@@ -6,7 +6,7 @@ import {
   BookOpen,
   RadioTower,
 } from "lucide-react";
-import { showStations } from "@/src/content/flags";
+import { showStationListings } from "@/src/content/flags";
 export const tabs = [
   { href: "/", label: "Live", icon: Radio },
   { href: "/lineup", label: "Lineup", icon: CalendarDays },
@@ -31,7 +31,7 @@ export const directory = [
     icon: BookOpen,
     caption: "Mission in Bohol",
   },
-  ...(showStations
+  ...(showStationListings
     ? [
         {
           href: "/stations",

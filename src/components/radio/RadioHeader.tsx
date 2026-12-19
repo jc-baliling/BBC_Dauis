@@ -2,8 +2,18 @@
 import Link from "next/link";
 import { Call, Emblem } from "./Shared";
 import { useCasterDock } from "../player/CasterDock";
-import { tabs } from "./mobile/links";
+import { featureFlags } from "@/src/content/flags";
+import { usePathname } from "next/navigation";
+const links = [
+  ["/", "Listen Live"],
+  ["/lineup", "Lineup"],
+  ["/tune-in", "Tune In"],
+  ["/about", "Our Story"],
+  ["/requests", "Requests"],
+  ...(featureFlags.stations ? [["/stations", "Sister Stations"]] : []),
+];
 export function RadioHeader() {
+  const path = usePathname();
   const dock = useCasterDock();
   return (
     <header className="ar-wrap hidden lg:block">
@@ -15,15 +25,16 @@ export function RadioHeader() {
           </strong>
         </Link>
         <nav className="ar-links">
-          {tabs.map(({ href, label }) => (
+          {links.map(([href, label]) => (
             <Link
               href={href}
               key={href}
+              aria-current={path === href ? "page" : undefined}
               onNavigate={() => {
                 if (href === "/") dock.setOpen(true);
               }}
             >
-              {href === "/" ? "Listen Live" : label}
+              {label}
             </Link>
           ))}
         </nav>

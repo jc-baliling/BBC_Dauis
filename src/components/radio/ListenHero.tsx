@@ -94,7 +94,7 @@ export function ListenHero() {
             fill
             priority
             sizes="100vw"
-            alt="Anchor Radio 106.9FM broadcast studio in Tagbilaran City, Bohol"
+            alt={station.name + " broadcast studio in " + station.city}
             className="ar-photo"
           />
         ) : (
@@ -102,7 +102,7 @@ export function ListenHero() {
             src={studio}
             priority
             sizes="100vw"
-            alt="Anchor Radio 106.9FM broadcast studio in Tagbilaran City, Bohol"
+            alt={station.name + " broadcast studio in " + station.city}
             className="ar-photo"
           />
         )}

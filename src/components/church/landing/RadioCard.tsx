@@ -1,3 +1,4 @@
+import { station } from "@/src/content/radio";
 import Image from "next/image";
 import { Play } from "lucide-react";
 import { ListenLiveButton } from "../../player/ListenLiveButton";
@@ -16,7 +17,7 @@ export function RadioCard({ detailed = false }: { detailed?: boolean } = {}) {
           {detailed ? "Live Stream · 106.9 FM" : c.frequency}
         </p>
         <h2>{c.station}</h2>
-        {detailed && <p>Tagbilaran City, Bohol</p>}
+        {detailed && <p>{station.city}</p>}
       </div>
       <ListenLiveButton className="pill">
         <Play fill="currentColor" />

@@ -1,16 +1,30 @@
 import { notFound } from "next/navigation";
-import { showStations } from "@/src/content/flags";
+import { RadioTower } from "lucide-react";
+import { featureFlags } from "@/src/content/flags";
 import { stations } from "@/src/content/stations";
-import { Band, pageMeta } from "@/src/components/radio/Shared";
+import { Band, Call, pageMeta } from "@/src/components/radio/Shared";
 const title = "Sister Stations",
-  description = "Find a station in our regional network.";
+  description = stations.length
+    ? "Find a station in our regional network."
+    : "Contact Anchor Radio for information about stations in your area.";
 export const metadata = pageMeta(title, description);
 export default function Stations() {
-  if (!showStations) notFound();
+  if (!featureFlags.stations) notFound();
   return (
     <>
       <Band title={title} description={description} />
       <section className="ar-wrap ar-section grid lg:grid-cols-2 gap-6">
+        {!stations.length && (
+          <div className="ar-box lg:col-span-2">
+            <RadioTower aria-hidden size={32} />
+            <h2>Station directory</h2>
+            <p>
+              No sister stations are listed yet. Call the studio to ask about
+              local frequencies.
+            </p>
+            <Call />
+          </div>
+        )}
         {stations.map((s) => (
           <article key={s.name} className="ar-box">
             <h2>{s.name}</h2>

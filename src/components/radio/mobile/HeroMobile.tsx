@@ -7,7 +7,7 @@ export function HeroMobile({ children }: { children: React.ReactNode }) {
         <i />
         <span className="lg:hidden">Live · {station.frequency} · Bohol</span>
         <span className="hidden lg:inline">
-          Live Broadcast · {station.frequency} · Tagbilaran City
+          Live Broadcast · {station.frequency} · {station.city}
         </span>
       </span>
       {children}

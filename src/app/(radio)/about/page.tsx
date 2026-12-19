@@ -1,14 +1,36 @@
-import { Band, pageMeta } from "@/src/components/radio/Shared";
 import { OurStory } from "@/src/components/radio/OurStory";
-
-const title = "Our Story",
-  description = "Sharing Christ-centered music and Scripture across Bohol.";
-export const metadata = pageMeta(title, description);
+import { story } from "@/src/content/story";
+import { station } from "@/src/content/radio";
+import "./story.css";
+const name = "Our Story – " + story.hero.title;
+const title = name + " | " + station.name;
+const description = story.section.summary;
+export const metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    images: [{ url: "/images/ministry-radio.jpg", alt: story.chapters[1].alt }],
+  },
+};
 export default function Page() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name,
+    description,
+    publisher: { "@type": "RadioStation", name: station.name },
+  };
   return (
     <>
-      <Band title={title} description={description} />
       <OurStory />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+        }}
+      />
     </>
   );
 }
