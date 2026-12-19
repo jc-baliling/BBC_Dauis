@@ -73,7 +73,7 @@ export function Band({
 export function pageMeta(title: string, description: string) {
   const full =
     title === station.name
-      ? title + " | The Best Christian Music in Bohol"
+      ? title + " | " + station.tagline
       : title + " | " + station.name;
   return {
     title: full,
