@@ -12,15 +12,8 @@ export function HeroMobile({ children }: { children: React.ReactNode }) {
       </span>
       {children}
       <p>
-        {station.tagline}
-        <span className="lg:hidden">
-          {" "}
-          — Christ-centered songs and Scripture preaching 24/7.
-        </span>
-        <span className="hidden lg:inline">
-          , broadcasting Christ-centered songs, Scripture preaching, and
-          uplifting programs across the island and 24/7 online.
-        </span>
+        Proclaiming Christ through music, preaching, and messages of
+        hope reaching hearts across Bohol and beyond, 24/7.
       </p>
       <div className="lg:hidden">
         <ConsoleCardMobile />

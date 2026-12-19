@@ -109,7 +109,7 @@ export function ListenHero() {
         <div className="ar-wrap ar-stage relative grid lg:grid-cols-12 gap-8 items-center">
           <div className="station-copy lg:col-span-7">
             <HeroMobile>
-              <h1>Anchored in Truth. Streaming Live.</h1>
+              <h1>The Best Choice of Sound Christian Music.</h1>
             </HeroMobile>
             <div className="hidden lg:flex flex-wrap gap-3">
               <PlayButton />
