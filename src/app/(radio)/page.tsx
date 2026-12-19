@@ -1,3 +1,4 @@
+import { telephone } from "@/src/content/contact";
 import { FeaturedOnAir } from "@/src/components/radio/mobile/FeaturedOnAir";
 import { StationDirectory } from "@/src/components/radio/mobile/StationDirectory";
 import { station } from "@/src/content/radio";
@@ -21,7 +22,7 @@ export default function Home() {
     name: station.name,
     broadcastFrequency: station.frequency,
     areaServed: "Bohol",
-    telephone: "+639999622239",
+    telephone,
     sameAs: station.facebook,
   };
   return (

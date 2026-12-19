@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
+import { MobileHeader } from "./mobile/MobileHeader";
 import { Call, Emblem } from "./Shared";
-import { useCasterDock } from "../player/CasterDock";
+import { usePlayer } from "../player/PlayerProvider";
 import { featureFlags } from "@/src/content/flags";
 import { usePathname } from "next/navigation";
 const links = [
@@ -12,11 +14,26 @@ const links = [
   ["/requests", "Requests"],
   ...(featureFlags.stations ? [["/stations", "Sister Stations"]] : []),
 ];
+function subscribeToScroll(update: () => void) {
+  window.addEventListener("scroll", update, { passive: true });
+  return () => window.removeEventListener("scroll", update);
+}
+
 export function RadioHeader() {
-  const path = usePathname();
-  const dock = useCasterDock();
+  const scrolled = useSyncExternalStore(subscribeToScroll, () => window.scrollY > 0, () => false);
   return (
-    <header className="ar-wrap hidden lg:block">
+    <div className="radio-header" data-scrolled={scrolled}>
+      <DesktopHeader />
+      <MobileHeader />
+    </div>
+  );
+}
+
+function DesktopHeader() {
+  const path = usePathname();
+  const player = usePlayer();
+  return (
+    <header className="hidden lg:block">
       <div className="ar-nav">
         <Link href="/" className="flex gap-3 items-center mr-auto">
           <Emblem />
@@ -31,7 +48,7 @@ export function RadioHeader() {
               key={href}
               aria-current={path === href ? "page" : undefined}
               onNavigate={() => {
-                if (href === "/") dock.setOpen(true);
+                if (href === "/") player.play();
               }}
             >
               {label}

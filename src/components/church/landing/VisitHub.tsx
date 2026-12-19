@@ -1,7 +1,7 @@
+import { contactNumber, phoneLink } from "@/src/content/contact";
 import { Navigation, Phone } from "lucide-react";
 import { TrackedAnchor } from "@/components/tracked-link";
-import { church as c, phones } from "@/src/content/landing";
-const tel = (number: string) => "tel:" + number.replaceAll("-", "");
+import { church as c } from "@/src/content/landing";
 export function VisitHub() {
   return (
     <section className="hello">
@@ -26,23 +26,21 @@ export function VisitHub() {
             <TrackedAnchor
               event="call_click"
               className="pill white"
-              href={tel(phones[0][1])}
+              href={phoneLink}
             >
               <Phone />
-              {c.call} {phones[0][1]}
+              {c.call} {contactNumber}
             </TrackedAnchor>
           </div>
         </div>
         <div className="card lines">
           <p className="kicker">{c.lines}</p>
-          {phones.map(([name, number]) => (
-            <div key={name}>
-              <strong>{name}</strong>
-              <TrackedAnchor event="call_click" href={tel(number)}>
-                {number}
-              </TrackedAnchor>
-            </div>
-          ))}
+          <div>
+            <strong>Church &amp; Anchor Radio</strong>
+            <TrackedAnchor event="call_click" href={phoneLink}>
+              {contactNumber}
+            </TrackedAnchor>
+          </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 "use client";
+import { phoneLink } from "@/src/content/contact";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, Play } from "lucide-react";
@@ -9,7 +10,7 @@ import {
   SheetContent,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { ListenLiveButton } from "../../player/ListenLiveButton";
+import { PlayLiveButton } from "../../player/PlayLiveButton";
 import { TrackedAnchor, TrackedLink } from "@/components/tracked-link";
 import { church as c, nav, gospelLink } from "@/src/content/landing";
 
@@ -33,7 +34,7 @@ function MenuLinks({ close }: { close: () => void }) {
       <Link href={gospelLink[1]} onClick={close}>
         {gospelLink[0]}
       </Link>
-      <TrackedAnchor event="call_click" href="tel:+63384275091" onClick={close}>
+      <TrackedAnchor event="call_click" href={phoneLink} onClick={close}>
         {c.call}
       </TrackedAnchor>
       <TrackedLink event="directions_click" href="/church/location" onClick={close}>
@@ -60,10 +61,10 @@ export function MobileHeader() {
           <span>{c.frequency}</span>
           <strong>{c.station}</strong>
         </div>
-        <ListenLiveButton className="mobile-listen">
+        <PlayLiveButton className="mobile-listen">
           <Play size={15} fill="currentColor" />
           {c.listen}
-        </ListenLiveButton>
+        </PlayLiveButton>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger aria-label={c.menu}>
             <Menu />

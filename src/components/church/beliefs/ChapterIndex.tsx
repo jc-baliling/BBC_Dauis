@@ -1,4 +1,5 @@
 "use client";
+import { contactNumber, phoneLink } from "@/src/content/contact";
 import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import { chapters } from "@/src/content/beliefs";
@@ -58,12 +59,12 @@ export function ChapterIndex() {
       <div className="pastor">
         <p className="kicker">Have a question?</p>
         <p>
-          Speak directly with our pastor or join us this Sunday in Totolan,
+          Call us to speak with our pastor or join us this Sunday in Totolan,
           Dauis.
         </p>
-        <a href="tel:09984565291">
+        <a href={phoneLink}>
           <Phone size={17} />
-          0998-456-5291
+          {contactNumber}
         </a>
       </div>
     </aside>

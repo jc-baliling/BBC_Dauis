@@ -60,9 +60,6 @@ body{padding-top:0}.site-header{top:14px}.site-header .header-inner{background:t
 .site-header .header-inner{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,backdrop-filter .25s ease}.site-header.is-top .header-inner{background:#fff;border-color:var(--line);box-shadow:0 10px 28px -22px #013a6366;backdrop-filter:none}.site-header.is-top .brand{color:var(--navy)}.site-header.is-top .brand small{color:var(--muted)}.site-header.is-top .brand-mark{background:var(--soft);color:var(--navy)}.site-header.is-top .desktop-nav a{color:var(--ink)}.site-header.is-top .menu-button{color:var(--navy)}.site-header.is-top .header-cta{background:var(--bright);color:#fff}.site-header.is-scrolled .header-inner{background:rgba(255,255,255,.58);border-color:rgba(205,227,237,.5);box-shadow:0 8px 24px -20px #013a6360;backdrop-filter:blur(10px)}.site-header.is-scrolled .mobile-nav{background:rgba(255,255,255,.72);backdrop-filter:blur(10px)}@media(prefers-reduced-motion:reduce){.site-header .header-inner{transition:none}}
 @media(max-width:760px){.listen-hero .listen-hero-copy{text-align:center}.listen-hero .listen-hero-copy p:last-child{margin-inline:auto}}
 
-.button.caster-live{margin-top:16px;background:var(--bright);color:white;border-radius:999px;cursor:pointer}
-.button.caster-live:hover{background:var(--blue)}
-.listen-hero .caster-live{font-size:18px;min-height:56px;width:100%}
 
 
 

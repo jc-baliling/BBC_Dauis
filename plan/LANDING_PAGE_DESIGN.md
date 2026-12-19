@@ -4,7 +4,7 @@ This file describes the screen **"Landing Page (New Design)"** on the design can
 
 **How it fits with the other files**
 - `CODEX_IMPLEMENTATION.md`: stack, phases, other pages, Supabase, SEO.
-- `CASTER_PLAYER_IMPLEMENTATION.md`: the radio player. **It wins on anything about the player.**
+- `RADIOJAR_PLAYER_IMPLEMENTATION.md` governs playback.
 - `LANDING_PAGE_REDESIGN.md`: earlier brief based on the reference file. **This file replaces it where they differ** (the hero radio card and the page background colors).
 - Keep the uploaded reference `code.html` at `docs/reference/code.html` for visual comparison.
 
@@ -21,7 +21,7 @@ Add to `tailwind.config.ts` (names follow the reference file).
 | `brand-navy` | `#0C3D7A` | hero background, big numbers |
 | `brand-banner` | `#1843AD` | gospel download card |
 | `brand-footer` | `#072B53` | footer |
-| `light-primary` | `#1353D8` | buttons, labels, active tab, logo mark, Caster color |
+| `light-primary` | `#1353D8` | buttons, labels, active tab, logo mark, player color |
 | `light-primary-container` | `#EBF1FF` | time chips |
 | `light-secondary-container` | `#D7E3FF` | light text on navy, photo placeholder |
 | `light-surface-container-low` | `#F6F9FE` | Ministries section background |
@@ -72,8 +72,7 @@ Section background `#0C3D7A`, white text, padding `24px 0 64px`.
 1. Congregation photo, 320px high, rounded 24px, `object-cover`. Placeholder `#D7E3FF` until the real photo is supplied.
 2. **Radio card** (white, 24px radius, 16px padding, row layout, text `#1B2433`):
    - Left: 56px square blue emblem with "106.9" (replace with the Anchor Radio emblem image), label **"On Air · 106.9 FM"**, title **"Anchor Radio Live"**.
-   - Right: primary pill button **"▶ Listen Live"**. It opens the Caster player bar (see section 3).
-   - There is **no custom play/pause, no volume slider**. Those belong to Caster's widget.
+   - Right: primary pill button **"▶ Listen Live"**. It starts playback (see section 3).
 
 ### 2.2 Weekly Gatherings (white background)
 Two columns, 7fr + 5fr, 32px gap, aligned to the top (stacked on mobile).
@@ -124,20 +123,13 @@ Text `#D7E3FF`, padding `32px 0` (extra bottom padding so the player bar never c
 - Row 2: "© {current year} Bible Baptist Church, Dauis. All are welcome." (compute the year in code).
 
 ### 2.7 Bottom player bar (fixed to the screen bottom)
-This is Caster.fm's widget, shown only after someone taps **Listen Live**. The mock in the design shows a white bar with a blue play circle, label "Live · Caster.fm player", "Anchor Radio 106.9FM", a progress or volume bar, and "Minimize". The real widget looks somewhat different. Build it with `CasterDock` from `CASTER_PLAYER_IMPLEMENTATION.md`. Do not draw your own controls.
+Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices.
 
 ---
 
 ## 3. Listen Live behavior
 
-1. Visitor taps **Listen Live** (hero radio card, `/listen`, mobile bar).
-2. The Caster player bar slides up from the bottom.
-3. Visitor presses play in the bar (browsers block audio that starts on its own, so two taps are expected).
-4. Audio keeps playing while the visitor browses other pages, because the dock lives in the root layout.
-5. **Minimize** hides the bar and does not stop the audio. Pausing in the widget stops it.
-6. Never autoplay.
-
-Env variables: `NEXT_PUBLIC_CASTER_PUBLIC_TOKEN` and `NEXT_PUBLIC_CASTER_CHANNEL_ID` (values are in `CASTER_PLAYER_IMPLEMENTATION.md`).
+Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices.
 
 ---
 
@@ -147,7 +139,7 @@ Env variables: `NEXT_PUBLIC_CASTER_PUBLIC_TOKEN` and `NEXT_PUBLIC_CASTER_CHANNEL
 src/components/landing/
   PillHeader.tsx        # desktop pill + mobile Sheet
   Hero.tsx
-  RadioCard.tsx         # uses ListenLiveButton
+  RadioCard.tsx         # uses PlayLiveButton
   ScheduleTabs.tsx      # shadcn Tabs
   FirstTimeGuide.tsx
   MinistriesBento.tsx
@@ -155,7 +147,7 @@ src/components/landing/
   GospelCard.tsx
   VisitHub.tsx
   LandingFooter.tsx
-src/components/player/ CasterDock.tsx · ListenLiveButton.tsx
+src/components/player/ PlayerProvider.tsx · PlayLiveButton.tsx
 src/content/ services.ts · ministries.ts · missions.ts
 ```
 
@@ -198,7 +190,7 @@ Get permission to use the photos.
 - [ ] Home matches the "Landing Page (New Design)" screen at 1280px, and stacks cleanly on mobile
 - [ ] Pill header works on mobile (Sheet menu) and all links go to real routes
 - [ ] Tabs switch between Sundays and Midweek by mouse and keyboard
-- [ ] Listen Live opens the Caster bar, and audio continues across pages
+- [ ] Listen Live starts playback, and audio continues across pages
 - [ ] Download PDF saves the lead or lets the visitor skip, then downloads the file
 - [ ] No `[placeholder]` text or grey photo blocks on the live page
 - [ ] `lint`, `typecheck` and `build` pass, and Lighthouse targets are met

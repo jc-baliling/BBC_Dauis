@@ -1,3 +1,4 @@
+import { telephone } from "@/src/content/contact";
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/site-shell";
 import { ScrollAnimations } from "@/components/scroll-animations";
@@ -24,7 +25,7 @@ export default function RootLayout({
       postalCode: "6339",
       addressCountry: "PH",
     },
-    telephone: ["+63384275091", "+639984565291", "+639999622239"],
+    telephone,
     openingHours: ["Su 09:00-12:00", "Su 14:30-19:00", "We-Sa 18:00-19:00"],
   };
   return (

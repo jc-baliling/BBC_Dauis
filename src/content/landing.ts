@@ -20,7 +20,7 @@ export const church = {
   maps: "https://maps.google.com/?q=Bible+Baptist+Church+Totolan+Dauis+Bohol",
   directions: "Get Directions",
   call: "Call",
-  lines: "Direct Lines",
+  lines: "Contact",
   gospelLabel: "Your New Life in Christ",
   gospelTitle: "Discover the hope of Jesus.",
   gospelBody:
@@ -40,9 +40,4 @@ export const footerLinks = [
   ["Ministries", "#ministries"],
   gospelLink,
   ["Anchor Radio on Facebook", "https://www.facebook.com/anchorradio1069fm"],
-] as const;
-export const phones = [
-  ["Church Office", "038-427-5091"],
-  ["Pastor", "0998-456-5291"],
-  ["Anchor Radio", "0999-962-2239"],
 ] as const;

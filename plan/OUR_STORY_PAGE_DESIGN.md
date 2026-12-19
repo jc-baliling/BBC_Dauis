@@ -5,7 +5,7 @@ Build the radio site's **Our Story** page from the updated reference `code_a3d5f
 **Related files**
 - `ANCHOR_RADIO_SITE_DESIGN.md`: radio site structure, shared content, routes. Read it first.
 - `ANCHOR_RADIO_MOBILE_DESIGN.md`: mobile header, bottom tab bar and breakpoints. This page uses them below `lg`.
-- `CASTER_PLAYER_IMPLEMENTATION.md`: the free Caster.fm player. **It wins on anything about the player.**
+- `RADIOJAR_PLAYER_IMPLEMENTATION.md` governs playback.
 - `AGENTS.md`: **read `globals.css` for the color scheme before styling.** Tokens only, no hard-coded colors.
 - Keep the reference at `docs/reference/code_a3d5fa.html`. Do not copy its inline scripts, Tailwind CDN tags or the Material Symbols font. Its links to sibling `.html` files become real routes (section 8).
 
@@ -103,9 +103,9 @@ Uses `MobileHeader` and `BottomTabBar` from `ANCHOR_RADIO_MOBILE_DESIGN.md`. The
 - Each chapter is a single column with 20px padding: badge and label, H3 (26/32), paragraphs, then the figure (image **224px high**, caption). Chapter 2 keeps the image first. Chapter 3 text is one column and the final row stacks with a full-width "Listen Live on 106.9 FM" button.
 - Minimum 44px tap targets, body text at least 15px, no horizontal scrolling at 360px.
 
-## 5. Player behavior (free Caster.fm plan)
+## 5. Player behavior
 
-Every **Listen Live** button on this page (hero and chapter 3) calls `useCasterDock().setOpen(true)`. The Caster bar slides up (above the bottom tab bar on mobile). The visitor presses play inside the bar, because browsers block autoplay. Audio keeps playing across pages, and Minimize hides the bar without stopping it. Never autoplay, never fake a "Now Playing" label, and use only one widget on the site.
+Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices.
 
 ---
 
@@ -120,7 +120,7 @@ src/components/radio/story/
   StoryChapter.tsx          # variants: "text-left", "image-left", "feature"
   MemorialFigure.tsx
 src/components/radio/ RadioHeader.tsx · RadioFooter.tsx · mobile/*   (shared)
-src/components/player/ ListenLiveButton.tsx                          (shared)
+src/components/player/ PlayLiveButton.tsx                          (shared)
 src/content/story.ts
 ```
 
@@ -166,7 +166,7 @@ Until the real photos are supplied, show `light-secondary-container` blocks. **T
 - [ ] `/about` matches the reference at 1280px, and stacks cleanly below `lg` with the mobile header and tab bar
 - [ ] All story text matches `src/content/story.ts` and the owner's wording exactly (curly quotes and em dashes kept)
 - [ ] The memorial caption reads exactly "Called home to be with the Lord · September 26, 2020"
-- [ ] "Read the Journey" scrolls to `#story-chapters`, and every Listen Live button opens the Caster bar
+- [ ] "Read the Journey" scrolls to `#story-chapters`, and every Listen Live button starts playback
 - [ ] Chapter 2 shows the image first on mobile and on the left on desktop
 - [ ] "Our Story" appears in the desktop nav, the mobile drawer and the footer, highlighted on this page
 - [ ] No `[placeholder]` text or empty photo blocks on the live page

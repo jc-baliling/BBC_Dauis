@@ -1,34 +1,27 @@
+import { Equalizer } from "../player/Equalizer";
+import { PlayerStatusText } from "../player/PlayerStatusText";
+import { VolumeControl } from "../player/VolumeControl";
 import { HeroMobile } from "./mobile/HeroMobile";
 import { TelemetryStripMobile } from "./mobile/TelemetryStripMobile";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, Play } from "lucide-react";
-import { station, programs, phoneLink } from "@/src/content/radio";
-import { ListenLiveButton } from "../player/ListenLiveButton";
+import { CalendarDays } from "lucide-react";
+import { station, weeklyShowCount, phoneLink } from "@/src/content/radio";
+import { PlayPauseButton } from "../player/PlayPauseButton";
 import { EncryptedText } from "../ui/encrypted-text";
 import { Emblem, PlayButton } from "./Shared";
 import { existsSync } from "node:fs";
 import studio from "../../../public/img/listen-bg.webp";
 import team from "../../../public/images/ministry-radio.jpg";
 
-function RoundPlayButton() {
-  return (
-    <ListenLiveButton className="ar-btn circle">
-      <Play fill="currentColor" size={20} />
-      <span className="sr-only">Play Live Radio</span>
-    </ListenLiveButton>
-  );
-}
 
 export function RadioConsole({
-  mode = "caster-dock",
   showTeamPhoto = false,
 }: {
-  mode?: "caster-dock";
   showTeamPhoto?: boolean;
 }) {
   return (
-    <div className="ar-deck" data-mode={mode}>
+    <div className="ar-deck">
       {showTeamPhoto ? (
         <Image
           src={team}
@@ -70,16 +63,14 @@ export function RadioConsole({
       )}
       <div className="ar-panel">
         <div className="flex items-center gap-3">
-          <Emblem size={48} />
-          <div>
+          <div className="relative shrink-0"><Emblem size={48} /><Equalizer /></div>
+          <div className="min-w-0 flex-1">
             <strong>Anchor Radio Live</strong>
-            <small className="block">Ready to stream 24/7</small>
+            <PlayerStatusText />
           </div>
-          <RoundPlayButton />
+          <PlayPauseButton />
         </div>
-        <p className={showTeamPhoto ? "hidden md:block" : undefined}>
-          Press Play Live Radio to open the player.
-        </p>
+        <VolumeControl />
       </div>
     </div>
   );
@@ -112,7 +103,7 @@ export function ListenHero() {
               <h1>The Best Choice of Sound Christian Music.</h1>
             </HeroMobile>
             <div className="hidden lg:flex flex-wrap gap-3">
-              <PlayButton />
+              <PlayButton controls />
               <Link href="/lineup" className="ar-btn outline-btn ar-explore">
                 <CalendarDays size={20} />
                 Explore Lineup
@@ -130,7 +121,7 @@ export function ListenHero() {
           {[
             [station.frequency, "Bohol Broadcast Signal"],
             ["24 / 7", "Global Online Stream"],
-            [programs.length + " Shows", "Weekly Live Programs"],
+            [String(weeklyShowCount), "Weekly Live Programs"],
             [station.hotline, "Direct Studio Hotline"],
           ].map(([value, label]) => {
             const display = (

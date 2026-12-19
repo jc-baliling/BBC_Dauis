@@ -1,3 +1,4 @@
+import { telephone } from "@/src/content/contact";
 import type { Metadata } from "next";
 import { LandingFooter } from "@/src/components/church/landing/LandingFooter";
 import { ListenHero } from "@/src/components/radio/ListenHero";
@@ -22,7 +23,7 @@ const station = {
   name: "Anchor Radio 106.9FM",
   broadcastFrequency: "106.9 FM",
   areaServed: "Bohol",
-  telephone: "+639999622239",
+  telephone,
   sameAs: facebook,
 };
 export default function Listen() {

@@ -4,7 +4,7 @@ import { featureFlags } from "@/src/content/flags";
 import { Phone, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Credit, Emblem } from "@/src/components/radio/Shared";
-import { ListenLiveButton } from "@/src/components/player/ListenLiveButton";
+import { PlayLiveButton } from "@/src/components/player/PlayLiveButton";
 import { station, phoneLink } from "@/src/content/radio";
 
 export function FooterContent({ year }: { year: number }) {
@@ -48,7 +48,7 @@ export function FooterContent({ year }: { year: number }) {
             <Link href="/" aria-current={current("/")}>
               Home
             </Link>
-            <ListenLiveButton />
+            <PlayLiveButton>Listen Live</PlayLiveButton>
             <Link href="/lineup" aria-current={current("/lineup")}>
               Lineup
             </Link>

@@ -2,10 +2,10 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { menu } from "./links";
-import { useCasterDock } from "../../player/CasterDock";
+import { usePlayer } from "../../player/PlayerProvider";
 export function MobileNavDrawer({ close }: { close: () => void }) {
   const path = usePathname();
-  const dock = useCasterDock();
+  const player = usePlayer();
   return (
     <nav className="ar-wrap" aria-label="Radio navigation">
       {menu.map(({ href, label }) => (
@@ -15,7 +15,7 @@ export function MobileNavDrawer({ close }: { close: () => void }) {
           href={href}
           onNavigate={() => {
             close();
-            if (href === "/") dock.setOpen(true);
+            if (href === "/") player.play();
           }}
         >
           {href === "/" ? "Listen Live" : label}

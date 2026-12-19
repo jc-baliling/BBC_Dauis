@@ -4,7 +4,7 @@
 
 **Related files**
 - `AGENTS.md`: **read `globals.css` for the color scheme before styling.** Tokens only, no hard-coded colors.
-- `CASTER_PLAYER_IMPLEMENTATION.md`: the radio player (free Caster.fm plan). **It wins on anything about the player.**
+- `RADIOJAR_PLAYER_IMPLEMENTATION.md` governs playback.
 - `LISTEN_PAGE_DESIGN.md`, `LANDING_PAGE_DESIGN.md`, `BELIEFS_PAGE_DESIGN.md`, `CODEX_IMPLEMENTATION.md`: the church-site specs. **They stay valid for the church pages that are kept (section 1). Where they describe the Home page or `/listen`, this file replaces them.**
 - Keep the uploaded reference at `docs/reference/code_e45f77.html`. It is the visual source of truth for the radio Home page. Do not copy its inline script (it is a fake play toggle), its Tailwind CDN tags, or the Material Symbols font.
 
@@ -22,7 +22,7 @@ Nothing from the church site is deleted.
 ```
 src/app/
   (radio)/                  # NEW default site: Anchor Radio
-    layout.tsx              # RadioHeader, RadioFooter, CasterDockProvider mount stays in root layout
+    layout.tsx              # RadioHeader, RadioFooter, PlayerProvider mount stays in root layout
     page.tsx                # Home /
     lineup/page.tsx
     tune-in/page.tsx
@@ -40,7 +40,7 @@ src/app/
 src/components/
   radio/                    # NEW
   church/                   # existing landing, beliefs, visit components moved here
-  player/                   # shared (CasterDock, ListenLiveButton)
+  player/                   # shared (PlayerProvider, PlayLiveButton)
   ui/                       # shadcn, shared
 ```
 
@@ -104,12 +104,7 @@ Keep the data typed and in one file so Supabase can feed it later. The stat "6 S
     - Top, 192px high: studio console photo (`images/console.jpg`) with a navy overlay; bottom-left label **"Frequency"** over big **"106.9"** (display-md); bottom-right a primary pill **"FM Stereo"**.
     - Bottom panel (white): station badge image (48px high) + **"Anchor Radio Live"** and substatus line, and a round 48px primary button.
     - Volume row (icon, slider, percent) in the reference.
-- **Player behavior (free Caster.fm plan):**
-  - The hero "Play Live Radio" button and the console's round button **do not control audio themselves**. Both call `useCasterDock().setOpen(true)`, which opens the Caster bar. The visitor then presses play in the bar (two taps in total, because browsers block autoplay).
-  - **Remove the volume row** from the console (volume is in Caster's widget) and replace it with a small line: "Press Play Live Radio to open the player."
-  - Console status text stays static: **"Anchor Radio Live"** and **"Ready to stream 24/7"**. Do not fake "Now Playing" text.
-  - The reference's fake toggle script must **not** be ported.
-- **Future (if the station upgrades to Caster Cloud Plus and gets a direct stream URL):** build `RadioConsole` with a `mode` prop (`"caster-dock"` now, `"native"` later). In `native` mode the buttons toggle a real `HTMLAudioElement`, the volume slider works, and the status shows the real now-playing title. Keep the markup of the card identical so only the logic changes.
+- Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices.
 
 ### 4.2 Station telemetry strip (`bg-brand-footer`, 1px top and bottom border)
 Container `max-w-6xl`, grid 2 columns on mobile and 4 on `md`. Each cell: big value (headline-md, white) and small caption.
@@ -118,15 +113,15 @@ Container `max-w-6xl`, grid 2 columns on mobile and 4 on `md`. Each cell: big va
 ### 4.3 Weekly Broadcast Lineup – bento schedule (white, `py-section`)
 - Header row: label **"Weekly Broadcast Lineup"**, H2 **"Programs Through the Week"**, and a **pill tab filter** (container `light-surface-container`, 1px border): **All Shows · Weekdays · Saturdays**. Active tab is primary with white text. Build with shadcn `Tabs` (`role="tablist"`, arrow keys, client-side filtering by `days`).
 - Grid: 1 column mobile, 2 on `md`, 3 on `lg`, 24px gap.
-  - **Flagship card** (spans 2 columns on `lg`): `bg-brand-navy`, white text. Top: primary chip **"Flagship · Mon–Fri · 2:00 PM"** and a `Mic` icon; title (headline-md) **The Baptist Voice**; presenter (title-md); description (max-w-xl). Footer row with top border: **"Weekday Anchor Broadcast"** label and a **"Listen Live"** link with a `PlayCircle` icon that opens the Caster bar.
+  - **Flagship card** (spans 2 columns on `lg`): `bg-brand-navy`, white text. Top: primary chip **"Flagship · Mon–Fri · 2:00 PM"** and a `Mic` icon; title (headline-md) **The Baptist Voice**; presenter (title-md); description (max-w-xl). Footer row with top border: **"Weekday Anchor Broadcast"** label and a **"Listen Live"** link with a `PlayCircle` icon that starts playback.
   - **Programs 2 to 5:** `light-surface-container-low`, 1px border, 24px radius, padding. Time chip (weekday chips use `light-primary-container`, Saturday chips use `light-secondary-container`), title (title-lg), presenter (label-lg, blue), description, and a bottom label with a top border for the category.
-  - **Evening Echoes strip** (full width on `lg`): `light-surface-container`, a chip for the time and a "Nightly Devotional" label, title **"Evening Echoes — With Bro. Sam & Bro. Gian"**, description, and a navy pill button with a `Moon` icon **"Tune In Tonight"** that opens the Caster bar.
+  - **Evening Echoes strip** (full width on `lg`): `light-surface-container`, a chip for the time and a "Nightly Devotional" label, title **"Evening Echoes — With Bro. Sam & Bro. Gian"**, description, and a navy pill button with a `Moon` icon **"Tune In Tonight"** that starts playback.
 - When a filter hides the flagship or strip, the remaining cards reflow without gaps. Keep cards equal height within a row.
 
 ### 4.4 Three Ways to Tune In (`light-surface-container`, `py-section`)
 Label **"Listen Anywhere"**, H2 **"Three Ways to Tune In"**, three white cards (1px border, 24px radius):
 1. **01 · FM Dial**: **106.9 FM Across Bohol**: "Tune any car, home, or portable FM radio to 106.9 from Tagbilaran City to every town in Bohol."
-2. **02 · Online 24/7**: **Live Web Audio**: "Press Play Live Radio in our hero console to stream crystal-clear audio worldwide." (include a **Play Live Radio** button that opens the Caster bar)
+2. **02 · Online 24/7**: **Live Web Audio**: "Press Play Live Radio in our hero console to stream crystal-clear audio worldwide." (include a **Play Live Radio** button that starts playback)
 3. **03 · Social**: **Anchor Radio on Facebook**: "Follow our page for daily program reminders, live studio clips, and community updates." (link to the Facebook page, new tab, `rel="noopener noreferrer"`)
 
 ### 4.5 Listener Request / Prayer hub (white, `py-section`)
@@ -142,8 +137,8 @@ Label **"Listen Anywhere"**, H2 **"Three Ways to Tune In"**, three white cards (
 ### 4.6 Footer (`bg-brand-footer`)
 Three columns on `md`: emblem + **"Anchor Radio 106.9FM"** + "Tagbilaran City, Bohol" and "The best Christian music in Bohol, on the air across Bohol and streaming 24/7 worldwide." · **Studio Contact** (Studio Hotline: 0999-962-2239, Frequency: 106.9 FM, Tagbilaran City, Bohol) · **Station Links** (Listen Live, Program Lineup, Three Ways to Tune In, Song & Prayer Requests). Bottom line with a top border: **"© {current year} Anchor Radio 106.9FM. Broadcasting from Tagbilaran City, Bohol."** (compute the year in code). Add the optional church credit from section 8.
 
-### 4.7 Caster player bar
-Fixed to the screen bottom, hidden until someone taps a Listen Live or Play button. Use `CasterDock` and `ListenLiveButton` from `CASTER_PLAYER_IMPLEMENTATION.md`. Only one widget on the whole site.
+### 4.7 Mini player
+After first play, pin the mini player above mobile tabs or at the desktop bottom. X stops and dismisses it.
 
 ---
 
@@ -170,7 +165,7 @@ Every page uses the same `RadioHeader` and `RadioFooter`. Page heroes are **shor
 - Later (admin phase): a staff screen to list requests and mark them as aired. A `programs` table can replace `src/content/radio.ts`.
 - Keep the existing church tables (`messages`, `download_leads`, `events`, `service_times`) untouched.
 
-Environment variables stay as before (Supabase keys, `NEXT_PUBLIC_CASTER_PUBLIC_TOKEN`, `NEXT_PUBLIC_CASTER_CHANNEL_ID`, `CONTACT_NOTIFY_EMAIL`, `NEXT_PUBLIC_SITE_URL`). Remove `NEXT_PUBLIC_RADIO_STREAM_URL` and `RADIO_STATUS_URL` unless Cloud Plus is adopted.
+Keep Supabase keys, CONTACT_NOTIFY_EMAIL and NEXT_PUBLIC_SITE_URL. Configure NEXT_PUBLIC_RADIO_STREAM_URL and RADIOJAR_STATION_ID.
 
 ---
 
@@ -227,7 +222,7 @@ Hero text stagger (badge, H1, paragraph, buttons, fade-up 0.6s `power3.out`), th
 
 1. **Preserve:** tag, move the church code into the route group and components folder, add redirects, confirm `pnpm build` passes.
 2. **Foundations:** verify tokens and fonts, add `src/content/radio.ts`, shared `RadioHeader`, `RadioFooter`, `SectionLabel`, buttons.
-3. **Player:** confirm `CasterDock` is mounted in the root layout and `ListenLiveButton` works from the new components.
+3. **Player:** confirm `PlayerProvider` is mounted in the root layout and `PlayLiveButton` works from the new components.
 4. **Home sections** in order: hero and console, telemetry strip, lineup, tune in, requests hub, footer.
 5. **Other pages:** `/lineup`, `/tune-in`, `/requests`, `/about`.
 6. **Backend:** `listener_requests` table, `/api/requests`, notifications.
@@ -237,7 +232,7 @@ Hero text stagger (badge, H1, paragraph, buttons, fade-up 0.6s `power3.out`), th
 
 - [ ] `git tag church-site-v1` exists, and all church pages still work under `/church/...` with old URLs redirecting
 - [ ] `/` matches the reference design at 1280px and stacks cleanly on mobile with a working hamburger menu
-- [ ] Play Live Radio and every Listen Live button open the Caster bar, and audio continues across pages; no fake "Now Playing" text, and no second widget
+- [ ] Play Live Radio and every Listen Live button start playback, and audio continues across pages; no fake "Now Playing" text, and one audio element
 - [ ] The tab filter works by mouse and keyboard, and "6 Shows" comes from the data
 - [ ] The request form saves to `listener_requests`, blocks spam, and shows the success message
 - [ ] `/lineup`, `/tune-in`, `/requests`, `/about` are built from the shared components with no duplicated markup
@@ -252,5 +247,4 @@ Hero text stagger (badge, H1, paragraph, buttons, fade-up 0.6s `power3.out`), th
 3. Is the one-line "ministry of Bible Baptist Church, Dauis" credit in the footer and `/about` approved?
 4. Confirm the six programs, times and presenters, and that "Tagbilaran City" is the correct studio location.
 5. Provide the studio and console photos, the emblem file, a team photo and a short station history (start year, coverage area).
-6. Will the station upgrade to Caster.fm Cloud Plus later for the fully custom console (volume slider and live now-playing)?
 7. Who receives the email for song dedications and prayer requests?

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { programs } from "@/src/content/radio";
+import { programs, weeklyShowCount } from "@/src/content/radio";
 import { SectionLabel } from "../Shared";
 export function FeaturedOnAir() {
   const show = programs[0];
@@ -17,7 +17,7 @@ export function FeaturedOnAir() {
         <p>{show.shortDescription}</p>
       </article>
       <Link href="/lineup" className="ar-btn">
-        View Full Lineup ({programs.length} Shows)
+        View Full Lineup ({weeklyShowCount})
         <ArrowRight size={18} />
       </Link>
     </section>

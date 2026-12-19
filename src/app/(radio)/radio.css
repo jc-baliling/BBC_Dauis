@@ -1,3 +1,91 @@
+.radio-resize {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--blue);
+  background: var(--paper);
+}
+.radio-resize:is(:hover, :focus-visible),
+.radio-mini[data-compact="true"] .radio-resize {
+  color: var(--paper);
+  background: var(--blue);
+}
+@media (hover: hover) and (pointer: fine) {
+  .radio-mini[data-compact="false"]:not(:hover, :focus-within) .radio-resize {
+    opacity: 0;
+  }
+}
+.radio-mini[data-compact="true"] {
+  left: auto;
+  right: 16px;
+  bottom: calc(var(--radio-tabs, 0px) + 10px);
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+}
+.radio-mini[data-compact="true"] .ar-wrap {
+  width: auto;
+  padding: 0;
+}
+.radio-mini[data-compact="true"] .radio-resize {
+  padding-inline: 16px;
+  font-weight: 600;
+}
+.radio-levels {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--paper);
+}
+:is(.ar-deck, .mobile-console) .radio-levels {
+  position: absolute;
+  bottom: -4px;
+  right: -5px;
+  background: var(--blue);
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  width: 34px;
+  height: 24px;
+}
+.radio-levels i {
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(.45);
+}
+.radio-levels i:nth-child(even) { transform: scaleY(.85); }
+@media (prefers-reduced-motion: no-preference) {
+  .radio-levels i { animation: radio-level ease-in-out infinite alternate; }
+  .radio-resize { transition: opacity 160ms, background-color 160ms, color 160ms; }
+}
+@keyframes radio-level {
+  from { transform: scaleY(.22); }
+  to { transform: scaleY(1); }
+}
+.radio-mini {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--radio-tabs, 0px);
+  z-index: 38;
+  padding-block: 6px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -6px 22px color-mix(in srgb, var(--brand-footer) 10%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .radio-mini { animation: radio-enter 250ms cubic-bezier(0.2, 0, 0, 1); }
+}
+@keyframes radio-enter {
+  from { transform: translateY(100%); }
+}
 .ar {
   --paper: var(--background);
   --ink: var(--light-on-surface);
@@ -96,10 +184,30 @@
   border: 1px solid var(--rule);
   color: inherit;
 }
-.ar header {
-  position: absolute;
-  z-index: 10;
-  inset: 24px 0 auto;
+.radio-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+@media (width >= 1024px) {
+  html:has(.radio-header) {
+    scroll-padding-top: 108px;
+  }
+  .radio-header {
+    top: 24px;
+    height: 0;
+    width: min(74rem, calc(100% - 80px));
+    margin-inline: auto;
+  }
+}
+.radio-header[data-scrolled="true"] :is(.ar-nav, .mobile-header) {
+  background-color: color-mix(in srgb, var(--paper) 76%, transparent);
+  backdrop-filter: blur(18px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .radio-header :is(.ar-nav, .mobile-header) {
+    transition: background-color 220ms ease, backdrop-filter 220ms ease;
+  }
 }
 .ar-nav,
 .ar-links {
@@ -499,9 +607,6 @@
 @media (max-width: 767px) {
   .ar-wrap {
     padding-inline: 18px;
-  }
-  .ar header {
-    top: 16px;
   }
   .ar-nav {
     gap: 8px;

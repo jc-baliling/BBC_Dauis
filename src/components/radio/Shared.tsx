@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, ArrowUpRight, Play } from "lucide-react";
+import { Phone, ArrowUpRight } from "lucide-react";
 import { station, phoneLink } from "@/src/content/radio";
-import { ListenLiveButton } from "../player/ListenLiveButton";
+import { PlayLiveButton } from "../player/PlayLiveButton";
 
 export function Emblem({ size = 40 }: { size?: number }) {
   return (
@@ -47,15 +47,8 @@ export function Credit() {
     </small>
   );
 }
-export function PlayButton() {
-  return (
-    <ListenLiveButton className="ar-btn play-btn">
-      <span>
-        <Play size={16} fill="currentColor" />
-      </span>
-      Play Live Radio
-    </ListenLiveButton>
-  );
+export function PlayButton({ controls = false }: { controls?: boolean }) {
+  return <PlayLiveButton controls={controls} className="ar-btn play-btn" />;
 }
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return <div className="ar-label">{children}</div>;

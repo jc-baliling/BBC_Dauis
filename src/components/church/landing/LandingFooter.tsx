@@ -1,8 +1,8 @@
+import { contactNumber, phoneLink } from "@/src/content/contact";
 import Link from "next/link";
 import {
   church as c,
   footerLinks,
-  phones,
   nav,
   gospelLink,
 } from "@/src/content/landing";
@@ -26,11 +26,7 @@ export async function LandingFooter({
           {detailed && (
             <div>
               <strong>Call Us</strong>
-              {phones.map(([name, number]) => (
-                <a key={number} href={"tel:" + number.replaceAll("-", "")}>
-                  {name} {number}
-                </a>
-              ))}
+              <a href={phoneLink}>{contactNumber}</a>
             </div>
           )}
           <nav aria-label="Explore">

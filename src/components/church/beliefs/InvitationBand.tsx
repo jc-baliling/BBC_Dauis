@@ -1,3 +1,4 @@
+import { contactNumber, phoneLink } from "@/src/content/contact";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 export function InvitationBand() {
@@ -16,8 +17,8 @@ export function InvitationBand() {
           <Link className="pill white" href="/church/visit">
             Visit Us This Sunday <ArrowRight />
           </Link>
-          <a className="pill outline-pill" href="tel:09984565291">
-            Pastor: 0998-456-5291
+          <a className="pill outline-pill" href={phoneLink}>
+            Call {contactNumber}
           </a>
         </div>
       </div>

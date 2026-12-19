@@ -1,11 +1,13 @@
+import { contactNumber } from "@/src/content/contact";
 import {
   Mic,
   BookOpen,
   Moon,
   HeartPulse,
-  Music,
   GraduationCap,
 } from "lucide-react";
+export const weeklyShowCount = 12;
+
 export const programs = [
   {
     program: "The Baptist Voice",
@@ -44,10 +46,10 @@ export const programs = [
     host: "With Tita Mel",
     time: "Saturday · 12:00 NN",
     days: "saturday",
-    category: "Classic Hymns",
+    category: "Bible Reflections",
     description:
-      "Beloved classic hymns, timeless gospel songs, and warm midday fellowship.",
-    icon: Music,
+      "Tita Mel shares lessons from the Bible with older listeners in mind. All ages are welcome.",
+    icon: BookOpen,
   },
   {
     program: "Education for Life",
@@ -71,14 +73,13 @@ export const programs = [
   },
 ] as const;
 export const facebook = "https://www.facebook.com/anchorradio1069fm";
-export const hotline = "0999-962-2239";
-export const phoneLink = "tel:09999622239";
+export { phoneLink } from "./contact";
 
 export const station = {
   name: "Anchor Radio 106.9FM",
   frequency: "106.9 FM",
   city: "Dauis, Bohol",
-  hotline,
+  hotline: contactNumber,
   facebook,
   tagline: "The best Christian music in Bohol",
 };

@@ -44,14 +44,14 @@ Next.js App Router + TypeScript · Tailwind CSS · shadcn/ui · GSAP (`gsap`, `@
 **Accept:** same header and footer on every route, correct from 360px to 1440px.
 
 ## Phase 3 – Radio player
-Env: `NEXT_PUBLIC_RADIO_STREAM_URL` (HTTPS RocketBroadcaster stream), `RADIO_STATUS_URL` (server only).
+Env: `NEXT_PUBLIC_RADIO_STREAM_URL` (HTTPS RadioJar stream), `RADIOJAR_STATION_ID` (server only).
 
 1. `PlayerProvider` in the root layout owns one `HTMLAudioElement` so audio keeps playing across route changes. States: `idle | loading | playing | paused | offline`.
 2. `PlayButton`: round, `#2563EB`, 4px white ring, white play/pause icon, `aria-label`, `aria-pressed`.
 3. `PlayerCard` (Home): "LIVE · Anchor Radio 106.9FM" label, now-playing title, volume `Slider`.
 4. `MiniPlayer`: fixed bottom bar, shown after first play, sits above `MobileBar` on mobile.
 5. Add a cache-busting query string on each play. Retry up to 3 times on `error` or `stalled`, then show the offline state: "We are off air right now. Next service is Sunday 10:00 AM."
-6. `app/api/radio/now-playing/route.ts` fetches `RADIO_STATUS_URL` server-side and returns `{ title, isLive }` with `revalidate: 15`. Fall back to "Anchor Radio 106.9FM". Poll every 20–30s only while the player is visible or playing.
+6. Poll /api/radio/now-playing every 20 seconds during visible playback. Cache metadata for 15 seconds.
 7. Add the Media Session API. Never autoplay.
 
 **Accept:** play starts from any page, navigation does not interrupt it, the offline state shows when the stream fails.
@@ -119,7 +119,7 @@ Register `ScrollTrigger` once in `lib/gsap.ts`. Use `useGSAP` with a scoped cont
 ```
 NEXT_PUBLIC_SITE_URL=
 NEXT_PUBLIC_RADIO_STREAM_URL=
-RADIO_STATUS_URL=
+RADIOJAR_STATION_ID=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
@@ -127,4 +127,4 @@ CONTACT_NOTIFY_EMAIL=
 ```
 
 ## Still needed from the church
-RocketBroadcaster stream and status URLs · Statement of Faith and salvation steps · radio program names and times · the story of Anchor Radio (start year, coverage area) · logo file · notification email
+RadioJar stream and status URLs · Statement of Faith and salvation steps · radio program names and times · the story of Anchor Radio (start year, coverage area) · logo file · notification email

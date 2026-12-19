@@ -81,7 +81,7 @@ Centered column (max 896px, 16px gaps, 64px vertical padding):
 Use the shared `LandingFooter` (three columns: logo, address, Call Us, Explore) with the white-tile "B" logo mark as in the design. Explore links: Visit `/visit`, Listen `/listen`, Beliefs `/beliefs`, Contact `/contact`, Bible Way to Heaven `/gospel`, Anchor Radio on Facebook (`https://www.facebook.com/anchorradio1069fm`, new tab, `rel="noopener noreferrer"`). Bottom line "© {current year} Bible Baptist Church, Dauis. All are welcome." (compute the year in code).
 
 ### 2.5 Radio player
-No player section on this page. The Caster.fm dock from the root layout is still available (hidden until someone taps a Listen Live button elsewhere). Do not add a second player.
+Keep the root PlayerProvider. This page has no player section.
 
 ---
 

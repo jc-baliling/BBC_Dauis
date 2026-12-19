@@ -1,7 +1,7 @@
 # Bible Baptist Church (Dauis, Bohol) – Website Implementation Plan
 
 **Stack:** Next.js (App Router) + TypeScript · Tailwind CSS · shadcn/ui · GSAP · Supabase · Vercel
-**Radio:** Anchor Radio 106.9FM streamed through RocketBroadcaster
+**Radio:** Anchor Radio 106.9FM streamed through RadioJar
 **Design reference:** the 7-screen UI canvas (Home, Listen Live, Visit, Location, Statement of Faith, Contact, Bible Way to Heaven)
 
 ---
@@ -109,12 +109,12 @@ src/
 
 ---
 
-## Phase 3 – Radio player (RocketBroadcaster)
+## Phase 3 – Radio player (RadioJar)
 
 **Goal:** a reliable live stream that keeps playing while visitors browse.
 
 ### 3.1 Get the stream details
-- [ ] From the RocketBroadcaster dashboard, copy the **HTTPS** stream URL (a `http://` stream will be blocked on an HTTPS site as mixed content)
+- [ ] From the RadioJar dashboard, copy the **HTTPS** stream URL (a `http://` stream will be blocked on an HTTPS site as mixed content)
 - [ ] Check the dashboard for a **now-playing / status** endpoint (JSON or Icecast/Shoutcast status) and note its URL
 - [ ] Confirm the stream allows browser playback (MP3 or AAC) and whether CORS headers are needed
 
@@ -131,7 +131,7 @@ src/
 - [ ] Media Session API (lock-screen title and play/pause controls on phones)
 
 ### 3.3 Now-playing data
-- [ ] `app/api/radio/now-playing/route.ts` fetches RocketBroadcaster status server-side (avoids CORS and hides any keys), returns `{ title, isLive }`
+- [ ] `app/api/radio/now-playing/route.ts` fetches RadioJar status server-side (avoids CORS and hides any keys), returns `{ title, isLive }`
 - [ ] Poll every 20–30 seconds only while audio is playing or the player card is visible
 - [ ] Cache with `revalidate: 15` and fall back to "Anchor Radio 106.9FM" if the request fails
 
@@ -300,8 +300,8 @@ create table service_times (
 
 ```
 NEXT_PUBLIC_SITE_URL=https://baptistbohol.org
-NEXT_PUBLIC_RADIO_STREAM_URL=        # RocketBroadcaster HTTPS stream
-RADIO_STATUS_URL=                    # server-only now-playing endpoint
+NEXT_PUBLIC_RADIO_STREAM_URL=        # RadioJar HTTPS stream
+RADIOJAR_STATION_ID=                    # server-only station ID
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=           # server-only, never NEXT_PUBLIC
@@ -325,7 +325,7 @@ CONTACT_NOTIFY_EMAIL=
 
 ## Open questions for the church
 
-1. RocketBroadcaster stream URL (HTTPS) and now-playing endpoint
+1. RadioJar stream URL (HTTPS) and now-playing endpoint
 2. Statement of Faith and salvation-plan text
 3. Church photos and the logo file (the current logo is `BBClogo.png`)
 4. Which email or phone should receive contact and prayer notifications

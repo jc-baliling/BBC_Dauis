@@ -4,7 +4,7 @@ Build the `/listen` page exactly like the screen **"Listen Live"** on the design
 
 **Related files**
 - `LANDING_PAGE_DESIGN.md`: shared design tokens, buttons, the pill header and footer. **Reuse those components. Do not rebuild them.**
-- `CASTER_PLAYER_IMPLEMENTATION.md`: the radio player. **It wins on anything about the player.**
+- `RADIOJAR_PLAYER_IMPLEMENTATION.md` governs playback.
 - `CODEX_IMPLEMENTATION.md`: stack, phases, Supabase, SEO. This file **replaces** the old `/listen` description there.
 - Keep the reference at `docs/reference/code_1.html` for visual comparison. Do not copy its inline script (it is a fake play toggle) or its Material Symbols font.
 
@@ -35,7 +35,7 @@ Same floating white pill header as the landing page, with **Listen** active. The
 *Right column* (16px gap):
 1. Studio photo, 288px high, rounded 24px (`images/listen-studio.jpg`, placeholder `#D7E3FF` until supplied).
 2. **Radio card** (white, 24px radius, 16px padding): 56px blue emblem "106.9" (use the Anchor Radio emblem image when supplied), label **"Live Stream · 106.9 FM"**, title **"Anchor Radio Live"**, secondary text **"Tagbilaran City, Bohol"**, and a primary pill button **"▶ Listen Live"** on the right.
-   - **No custom play/pause button and no volume slider.** On the free Caster.fm plan those belong to Caster's widget. The reference file's volume control and fake status text must not be built.
+   - Use the shared player controls.
 
 ### 2.2 Programs Through the Week (white)
 - Header row: label **"Weekly Broadcast Lineup"**, H2 **"Programs Through the Week"**, and on the right a **pill tab filter** (container `#EEF4FB`, 1px border, 4px padding): **All Programs · Weekdays · Saturdays**. Active tab = `#1353D8` with white text.
@@ -60,7 +60,7 @@ The schedule comes from the owner's reference file. Ask the owner to confirm it 
 - Header row: label **"Listen Wherever You Are"**, H2 **"Three Ways to Tune In"**, and a right-aligned paragraph (max 380px): "Whether you're driving through Bohol or listening from overseas, Anchor Radio is always one tap away."
 - Three equal cards (white, 24px radius, 24px padding, min-height 180px, content spaced top and bottom). Each has a 36px light-blue icon circle with a label (`#1353D8`, 12px uppercase), an H3, a paragraph, and a footer line (Inter 600 14px, `#1353D8`):
   1. **01 · On the Radio**: **FM 106.9**: "Tune any FM radio receiver to 106.9 anywhere across Bohol." Footer: "Tagbilaran City Signal" (text only).
-  2. **02 · Online Stream**: **Listen Live Here**: "Press Listen Live to stream on your phone or computer worldwide." Footer link: **"Open the live player ↑"**. This **opens the Caster player bar** (`ListenLiveButton`). It does not scroll.
+  2. **02 · Online Stream**: **Listen Live Here**: "Press Listen Live to stream on your phone or computer worldwide." Footer link: **"Open the live player ↑"**. This **starts playback** (`PlayLiveButton`). It does not scroll.
   3. **03 · On Facebook**: **Anchor Radio 106.9FM**: "Follow our page for full program schedules, announcements, and live video updates." Footer link: **"Open Facebook ↗"** to `https://www.facebook.com/anchorradio1069fm` (new tab, `rel="noopener noreferrer"`).
 
 ### 2.4 Our Story (white)
@@ -80,19 +80,13 @@ Three columns (2fr, 1fr, 1fr): logo mark + "Bible Baptist Church, Dauis" + addre
 Use the same `LandingFooter` component as the landing page.
 
 ### 2.7 Bottom player bar
-Caster.fm's widget, hidden until someone taps **Listen Live**. The design shows a white bar with a blue play circle, "Live · Caster.fm player", "Anchor Radio 106.9FM", a progress bar and "Minimize" as a mock. Build the real thing with `CasterDock` and `ListenLiveButton` from `CASTER_PLAYER_IMPLEMENTATION.md`. Do not draw custom controls.
+Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices.
 
 ---
 
 ## 3. Listen Live behavior on this page
 
-All three "Listen Live" buttons (hero, radio card, "Open the live player") call `useCasterDock().setOpen(true)`.
-1. The Caster bar slides up.
-2. The visitor presses play inside the bar (two taps in total, since browsers block autoplay).
-3. Audio keeps playing across pages. **Minimize** hides the bar without stopping the audio.
-4. Never autoplay.
-
-Env variables: `NEXT_PUBLIC_CASTER_PUBLIC_TOKEN` and `NEXT_PUBLIC_CASTER_CHANNEL_ID`.
+Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices.
 
 ---
 
@@ -108,7 +102,7 @@ src/components/listen/
   OurStory.tsx
   ConnectHub.tsx
 src/components/landing/ PillHeader.tsx · LandingFooter.tsx   (reuse)
-src/components/player/ CasterDock.tsx · ListenLiveButton.tsx (reuse)
+src/components/player/ PlayerProvider.tsx · PlayLiveButton.tsx (reuse)
 src/content/programs.ts   # the table in section 2.2
 ```
 
@@ -126,7 +120,7 @@ One `<h1>`. Tabs keyboard operable. Contrast of at least 4.5:1 (check `#D7E3FF` 
 ## 8. Acceptance checklist
 - [ ] `/listen` matches the "Listen Live" design screen at 1280px and stacks cleanly on mobile
 - [ ] Program filter works by mouse and keyboard, and all six programs show under "All Programs"
-- [ ] All Listen Live buttons open the Caster bar, and audio continues across pages
+- [ ] All Listen Live buttons start playback, and audio continues across pages
 - [ ] Facebook, tel and Plan Your Visit links work
 - [ ] No placeholder photo blocks or text on the live page
 - [ ] `lint`, `typecheck` and `build` pass, and Lighthouse mobile Performance is 90+, Accessibility 95+

@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCasterDock } from "../../player/CasterDock";
+import { usePlayer } from "../../player/PlayerProvider";
 import { tabs } from "./links";
 export function BottomTabBar() {
   const path = usePathname(),
-    dock = useCasterDock();
+    player = usePlayer();
   return (
     <nav aria-label="Radio shortcuts" className="mobile-tabs lg:hidden">
       {tabs.map(({ href, label, icon: Icon }) => (
@@ -14,7 +14,7 @@ export function BottomTabBar() {
           href={href}
           aria-current={path === href ? "page" : undefined}
           onNavigate={() => {
-            if (href === "/") dock.setOpen(true);
+            if (href === "/") player.play();
           }}
         >
           <Icon size={22} aria-hidden />

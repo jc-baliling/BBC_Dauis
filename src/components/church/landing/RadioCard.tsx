@@ -1,7 +1,7 @@
 import { station } from "@/src/content/radio";
 import Image from "next/image";
 import { Play } from "lucide-react";
-import { ListenLiveButton } from "../../player/ListenLiveButton";
+import { PlayLiveButton } from "../../player/PlayLiveButton";
 import { church as c } from "@/src/content/landing";
 export function RadioCard({ detailed = false }: { detailed?: boolean } = {}) {
   return (
@@ -19,10 +19,10 @@ export function RadioCard({ detailed = false }: { detailed?: boolean } = {}) {
         <h2>{c.station}</h2>
         {detailed && <p>{station.city}</p>}
       </div>
-      <ListenLiveButton className="pill">
+      <PlayLiveButton className="pill">
         <Play fill="currentColor" />
         {c.listen}
-      </ListenLiveButton>
+      </PlayLiveButton>
     </div>
   );
 }

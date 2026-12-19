@@ -1,6 +1,6 @@
 import { PlayCircle, Moon, Mic } from "lucide-react";
 import { programs } from "@/src/content/radio";
-import { ListenLiveButton } from "../player/ListenLiveButton";
+import { PlayLiveButton } from "../player/PlayLiveButton";
 export function ProgramCard({ show: s }: { show: (typeof programs)[number] }) {
   const flag = s.icon === Mic,
     night = s.icon === Moon;
@@ -20,10 +20,10 @@ export function ProgramCard({ show: s }: { show: (typeof programs)[number] }) {
           </h3>
           <p>{s.description}</p>
         </div>
-        <ListenLiveButton className="ar-btn">
+        <PlayLiveButton className="ar-btn">
           <Moon size={18} />
           Tune In Tonight
-        </ListenLiveButton>
+        </PlayLiveButton>
       </article>
     );
   return (
@@ -38,10 +38,10 @@ export function ProgramCard({ show: s }: { show: (typeof programs)[number] }) {
       <div className="ar-row">
         <span className="ar-label">{s.category}</span>
         {flag && (
-          <ListenLiveButton className="flex items-center gap-2">
+          <PlayLiveButton className="flex items-center gap-2">
             <PlayCircle size={18} />
             Listen Live
-          </ListenLiveButton>
+          </PlayLiveButton>
         )}
       </div>
     </article>

@@ -4,7 +4,7 @@ This file describes the **mobile version of the radio Home page (`/`)**, taken f
 
 **Related files**
 - `ANCHOR_RADIO_SITE_DESIGN.md`: radio site structure, content (`src/content/radio.ts`), pages, Supabase. Read it first. **Where this file talks about mobile layout, this file wins.**
-- `CASTER_PLAYER_IMPLEMENTATION.md`: the free Caster.fm player. **It wins on anything about the player.**
+- `RADIOJAR_PLAYER_IMPLEMENTATION.md` governs playback.
 - `AGENTS.md`: **read `globals.css` for the color scheme before styling.** Tokens only, no hard-coded colors.
 - Keep the reference at `docs/reference/code_5e577d.html`. Do not copy its inline script (fake play toggle), Tailwind CDN tags, or the Material Symbols font. The reference links to sibling `.html` files. In Next.js use the real routes in section 8.
 
@@ -49,7 +49,7 @@ The mobile reference uses the **same tokens as the project**: `brand-navy #0C3D7
   4. **Studio Deck Console card** (`bg-brand-footer`, 1px `light-outline` border, `rounded-xl`, overflow hidden):
      - Top image, 128px high (`images/console.jpg`, `object-cover`) with a footer-navy overlay; bottom-left **"106.9 FM"** (`display-md-mobile`, white); bottom-right pill **"Stereo"** (`bg-brand-footer`, border, label-sm).
      - White lower panel (16px padding, 16px gaps): row with the station badge (44×44, `object-contain`, bordered) + **"Anchor Radio Live"** (title-md) and **"Ready to stream 24/7"** (body-md); then a **full-width primary pill button** with a `Play` icon and **"Play Live Radio"** (title-md, minimum height 48px).
-     - The reference's volume row (slider and percent) is **removed on the free Caster plan**, see 3.7.
+     - Show volume on supported devices.
 
 ### 3.3 Telemetry strip
 `bg-brand-footer`, white text, `py-5`, 1px top border `light-outline`. 2-column grid (20px side padding, 16px gap). Two centered cells, each with a value (title-lg) and a caption (body-md):
@@ -81,21 +81,14 @@ If `/stations` is not enabled (section 8), render a 3-card layout without it, wi
 - `fixed bottom-0 inset-x-0 z-40`, white, 1px top border `light-outline-variant`, 4-column grid, height 64px plus `env(safe-area-inset-bottom)` padding.
 - Four items, each a vertical stack (icon over label-sm, 44px minimum tap area): **Live** (`Radio`, `/`), **Lineup** (`CalendarDays`, `/lineup`), **Tune In** (`Podcast`, `/tune-in`), **Requests** (`Heart`, `/requests`).
 - The current route is highlighted: icon and label in `light-primary`, others in `light-on-surface-variant`. Use `aria-current="page"`.
-- The **Live** tab goes to `/` and also opens the Caster player bar (`setOpen(true)`), because it is the listening tab.
+- The Live tab starts playback and navigates to /.
 - Add `pb-[calc(64px+env(safe-area-inset-bottom))]` to the page wrapper so content is not hidden behind it.
 
 ---
 
-## 4. Player behavior on mobile (free Caster.fm plan)
+## 4. Player behavior on mobile
 
-The reference has a custom play/pause toggle, volume slider and "Now Playing" text. **Do not build those.** The free Caster plan only allows its embedded widget.
-
-1. **Play Live Radio** (hero console button), the **Live** tab, and any "Listen Live" link call `useCasterDock().setOpen(true)`.
-2. The Caster bar **slides up above the bottom tab bar**, not behind it. Update `CasterDock` so that below `lg` the dock sits at `bottom: calc(64px + env(safe-area-inset-bottom))`, and at `lg` and up at `bottom: 0`. It has a higher `z-index` than page content but below the drawer.
-3. The visitor presses **play** inside the bar (two taps in total, because browsers block autoplay). Audio continues across pages. **Minimize** hides the bar and does not stop audio.
-4. The console status text stays static ("Anchor Radio Live", "Ready to stream 24/7"). No fake "Now Playing" text, no volume row. Optionally show a small line under the button: "Press Play, then use the player bar for volume."
-5. Keep the widget color `data-color` as the site blue.
-6. **Future (Caster Cloud Plus):** with a direct stream URL, build `RadioConsoleMobile` with the same `mode` prop as the desktop console (`"caster-dock"` now, `"native"` later) to restore the toggle, the volume slider and the live now-playing text. Keep the card markup the same.
+Follow `RADIOJAR_PLAYER_IMPLEMENTATION.md`. Listen Live starts the shared stream in one tap. Console and mini player controls toggle playback. Show real metadata or the status fallback, and volume only on supported devices. Place the mini player above the tabs, including the safe area.
 
 ---
 
@@ -118,13 +111,13 @@ src/components/radio/mobile/
   MobileHeader.tsx          # sticky header + hamburger (client)
   MobileNavDrawer.tsx       # dropdown drawer (client)
   HeroMobile.tsx
-  ConsoleCardMobile.tsx     # uses ListenLiveButton
+  ConsoleCardMobile.tsx     # uses PlayLiveButton
   TelemetryStripMobile.tsx
   FeaturedOnAir.tsx
   StationDirectory.tsx
   BottomTabBar.tsx          # client, uses usePathname
 src/components/radio/ RadioFooter.tsx (shared, responsive)
-src/components/player/ CasterDock.tsx (update the mobile bottom offset) · ListenLiveButton.tsx
+src/components/player/ MiniPlayer.tsx and PlayLiveButton.tsx
 src/content/radio.ts        # shared with desktop
 ```
 
@@ -136,7 +129,7 @@ Wire both header variants into `src/app/(radio)/layout.tsx` (`MobileHeader` and 
 - Tap feedback with CSS only (`active:scale-[0.98]`, 150ms ease-out, as the reference's state-change token).
 - Hero image: `priority`, correct `sizes`, compressed (target under 150 KB). Lazy load everything else. Avoid layout shift (reserve image heights).
 - **Test devices and widths:** 360px, 390px, 430px, and landscape. Test iOS Safari (notch and home bar) and Android Chrome (address bar resizing). Use `min-h-dvh` instead of `100vh`.
-- Many listeners are on mobile data: keep the first load light, never autoplay, and do not load the Caster widget script until the first Listen Live tap if that does not break the layout (confirm in testing; otherwise load it after the page is idle).
+- Never autoplay. Use preload="none".
 
 ## 8. Sister Stations (new in the reference)
 
@@ -149,9 +142,9 @@ The reference adds a **"Sister Stations: Regional network"** card and page. The 
 
 - [ ] On a 390px screen `/` matches the reference layout: sticky header, hero with console card, telemetry strip, featured program, 2×2 directory, footer, bottom tab bar
 - [ ] Hamburger drawer opens and closes with keyboard and touch, closes on navigation, and has correct ARIA
-- [ ] Play Live Radio and the Live tab open the Caster bar above the tab bar, with no overlap and safe areas respected on notched phones
+- [ ] Play and Live start playback with the mini player above the tabs.
 - [ ] Audio keeps playing across pages, and Minimize does not stop it
-- [ ] No fake "Now Playing" text, no volume row, and only one widget on the site
+- [ ] One audio element, real titles and volume on supported devices.
 - [ ] The footer and last section are never covered by the tab bar or the player bar
 - [ ] All tap targets are at least 44×44px and body text is at least 15px; form inputs use 16px to avoid iOS zoom
 - [ ] The desktop layout appears at 1024px and up, and the mobile layout below it, with no horizontal scrolling at 360px
@@ -161,6 +154,4 @@ The reference adds a **"Sister Stations: Regional network"** card and page. The 
 ## 10. Open questions for the owner
 
 1. **Sister Stations:** is there a regional network to list? Send the station names, frequencies, cities and contacts, or keep the card hidden.
-2. Should the **Live** tab always open the player bar, or only go to the Home page?
 3. Provide the hero studio photo, the console photo and the Anchor Radio emblem (see `ANCHOR_RADIO_SITE_DESIGN.md` section 7).
-4. Will the station upgrade to Caster.fm Cloud Plus later for the custom console (volume slider and live now-playing text)?

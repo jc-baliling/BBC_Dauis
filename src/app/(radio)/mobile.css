@@ -22,10 +22,8 @@
   .ar :is(a, button):active {
     transform: scale(0.98);
   }
-  .ar .mobile-header {
-    position: sticky;
-    inset: 0 0 auto;
-    z-index: 30;
+  .ar .mobile-header > .mobile-row {
+    max-width: none;
   }
   .mobile-header,
   .mobile-header dialog,

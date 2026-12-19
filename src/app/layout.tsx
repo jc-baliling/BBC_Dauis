@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Work_Sans } from "next/font/google";
 import "./globals.css";
 import "./landing.css";
-import { CasterDockProvider } from "@/src/components/player/CasterDock";
+import { PlayerProvider } from "@/src/components/player/PlayerProvider";
 import { Toaster } from "sonner";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -26,13 +26,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${work.variable}`}>
       <body>
-        <CasterDockProvider>
+        <PlayerProvider>
           <a className="skip-link" href="#main">
             Skip to content
           </a>
           {children}
           <Toaster richColors />
-        </CasterDockProvider>
+        </PlayerProvider>
       </body>
     </html>
   );
