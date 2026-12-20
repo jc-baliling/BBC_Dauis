@@ -1,3 +1,4 @@
+import { siteUrl } from "@/src/content/site";
 import type { Metadata } from "next";
 import { Inter, Work_Sans } from "next/font/google";
 import "./globals.css";
@@ -13,12 +14,7 @@ export const viewport = {
   viewportFit: "cover",
 };
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ||
-      (process.env.VERCEL_URL
-        ? "https://" + process.env.VERCEL_URL
-        : "http://localhost:3000"),
-  ),
+  metadataBase: new URL(siteUrl),
 };
 export default function RootLayout({
   children,

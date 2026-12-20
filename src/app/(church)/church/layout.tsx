@@ -1,3 +1,4 @@
+import { siteUrl } from "@/src/content/site";
 import { telephone } from "@/src/content/contact";
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/site-shell";
@@ -16,6 +17,8 @@ export default function RootLayout({
   const schema = {
     "@context": "https://schema.org",
     "@type": "Church",
+    "@id": siteUrl + "/church#church",
+    url: siteUrl + "/church",
     name: "Bible Baptist Church",
     address: {
       "@type": "PostalAddress",

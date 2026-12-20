@@ -9,6 +9,7 @@ import { chapters } from "@/src/content/beliefs";
 import "./beliefs.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/church/beliefs" },
   title: {
     absolute:
       "What We Believe – Statement of Faith | Bible Baptist Church Dauis",

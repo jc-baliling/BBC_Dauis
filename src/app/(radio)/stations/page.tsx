@@ -7,7 +7,11 @@ const title = "Sister Stations",
   description = stations.length
     ? "Find a station in our regional network."
     : "Contact Anchor Radio for information about stations in your area.";
-export const metadata = pageMeta(title, description);
+export const metadata = pageMeta(
+  "/stations",
+  "Sister Stations",
+  "Explore the Anchor Radio network and find a sister station in your region.",
+);
 export default function Stations() {
   if (!featureFlags.stations) notFound();
   return (

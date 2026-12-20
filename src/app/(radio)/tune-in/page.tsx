@@ -5,7 +5,11 @@ import { FAQ } from "@/src/components/radio/FAQ";
 const title = "Three Ways to Tune In",
   description =
     "Listen on FM, stream online or follow Anchor Radio on Facebook.";
-export const metadata = pageMeta(title, description);
+export const metadata = pageMeta(
+  "/tune-in",
+  "Listen Live in Bohol and Online",
+  "Tune in to Anchor Radio on 106.9 FM in Bohol, stream live online or follow the station on Facebook.",
+);
 export default function Page() {
   return (
     <>

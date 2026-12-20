@@ -4,7 +4,11 @@ import { programs } from "@/src/content/radio";
 import { Social } from "@/src/components/radio/Shared";
 const title = "Programs Through the Week",
   description = "Explore weekday and Saturday broadcasts on Anchor Radio.";
-export const metadata = pageMeta(title, description);
+export const metadata = pageMeta(
+  "/lineup",
+  "Radio Program Schedule",
+  "Find weekday and Saturday broadcast times for Christian music and Bible preaching on Anchor Radio 106.9 FM in Bohol, Philippines.",
+);
 export default function Page() {
   return (
     <>

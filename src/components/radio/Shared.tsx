@@ -70,18 +70,22 @@ export function Band({
     </section>
   );
 }
-export function pageMeta(title: string, description: string) {
+export function pageMeta(path: string, title: string, description: string) {
   const full =
     title === station.name
       ? title + " | " + station.tagline
       : title + " | " + station.name;
   return {
+    alternates: { canonical: path },
     title: full,
     description,
     openGraph: {
+      url: path,
+      siteName: station.name,
+      locale: "en_PH",
       title: full,
       description,
-      images: ["/images/anchor-radio-emblem.png"],
+      images: ["/images/anchor-share-final.jpg"],
     },
   };
 }

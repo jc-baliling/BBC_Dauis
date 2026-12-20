@@ -1,3 +1,4 @@
+import { siteUrl } from "@/src/content/site";
 import { telephone } from "@/src/content/contact";
 import { FeaturedOnAir } from "@/src/components/radio/mobile/FeaturedOnAir";
 import { StationDirectory } from "@/src/components/radio/mobile/StationDirectory";
@@ -8,15 +9,14 @@ import { TuneInCards } from "@/src/components/radio/TuneInCards";
 import { ConnectHub } from "@/src/components/radio/ConnectHub";
 import { pageMeta } from "@/src/components/radio/Shared";
 const home = pageMeta(
+  "/",
   station.name,
-  station.tagline +
-    ". Stream live 24/7 from " +
-    station.city +
-    ". Explore the weekly lineup and send requests.",
+  station.name + " - " + station.tagline +
+    ". Listen live 24/7 from " + station.city + ", Philippines, for Christian music and Bible preaching.",
 );
 
 const preview = {
-  url: "https://www.anchor1069fm.org/images/anchor-share-final.jpg",
+  url: siteUrl + "/images/anchor-share-final.jpg",
   width: 2048,
   height: 2048,
   type: "image/jpeg",
@@ -27,8 +27,6 @@ export const metadata = {
   ...home,
   openGraph: {
     ...home.openGraph,
-    url: "https://www.anchor1069fm.org/",
-    siteName: station.name,
     type: "website" as const,
     images: [preview],
   },
@@ -45,7 +43,30 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "RadioStation",
     name: station.name,
-    broadcastFrequency: station.frequency,
+    "@id": siteUrl + "/#station",
+    url: siteUrl + "/",
+    slogan: station.tagline,
+    description: home.description,
+    logo: siteUrl + "/images/anchor-radio-emblem.png",
+    image: preview.url,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Dauis",
+      addressRegion: "Bohol",
+      addressCountry: "PH",
+    },
+    subjectOf: {
+      "@type": "AboutPage",
+      url: siteUrl + "/about",
+    },
+    "@reverse": {
+      broadcaster: {
+        "@type": "BroadcastService",
+        name: station.name,
+        broadcastFrequency: station.frequency,
+        url: siteUrl + "/tune-in",
+      },
+    },
     areaServed: "Bohol",
     telephone,
     sameAs: station.facebook,

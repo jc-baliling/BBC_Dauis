@@ -7,6 +7,8 @@ import { GospelCard } from "@/src/components/church/landing/GospelCard";
 import { VisitHub } from "@/src/components/church/landing/VisitHub";
 import { LandingFooter } from "@/src/components/church/landing/LandingFooter";
 import { Landing } from "@/src/components/church/landing/Landing";
+export const metadata = { alternates: { canonical: "/church" } };
+
 export default function Home() {
   return (
     <Landing>
