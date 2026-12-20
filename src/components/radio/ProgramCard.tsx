@@ -1,16 +1,12 @@
-import { PlayCircle, Moon, Mic } from "lucide-react";
+import Image from "next/image";
+import { Moon } from "lucide-react";
 import { programs } from "@/src/content/radio";
 import { PlayLiveButton } from "../player/PlayLiveButton";
-export function ProgramCard({ show: s }: { show: (typeof programs)[number] }) {
-  const flag = s.icon === Mic,
-    night = s.icon === Moon;
-  const chip = (
-    <span className={"ar-chip " + s.days}>
-      {flag && "Flagship · "}
-      {s.time}
-    </span>
-  );
-  if (night)
+export function ProgramCard({ shows }: { shows: (typeof programs)[number][] }) {
+  const s = shows[0];
+  const night = s.icon === Moon;
+  const chip = <span className={"ar-chip " + s.days}>{s.time}</span>;
+  if (night && "host" in s && "description" in s)
     return (
       <article className="ar-box ar-night lg:col-span-3">
         <div>
@@ -27,22 +23,41 @@ export function ProgramCard({ show: s }: { show: (typeof programs)[number] }) {
       </article>
     );
   return (
-    <article className={"ar-box " + (flag ? "ar-dark lg:col-span-2" : "")}>
-      <div className="flex justify-between gap-2 items-center">
-        {chip}
-        {flag && <Mic />}
-      </div>
-      <h3>{s.program}</h3>
-      <b>{s.host}</b>
-      <p>{s.description}</p>
+    <article className="ar-box">
+      {"artwork" in s && (
+        <Image
+          src={s.artwork}
+          width={1920}
+          height={1080}
+          sizes="(min-width: 1024px) 33vw, 100vw"
+          className="mb-4 h-auto w-full rounded-xl"
+          alt=""
+        />
+      )}
+      {shows.length > 1 ? (
+        <>
+          {"host" in s && <b>{s.host}</b>}
+          <ul className="w-full divide-y divide-[var(--rule)]">
+            {shows.map((show) => (
+              <li key={show.program} className="pb-4">
+                <h3>{show.program}</h3>
+                <span className={"ar-chip " + show.days}>{show.time}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <>
+          <div className="flex justify-between gap-2 items-center">{chip}</div>
+          <h3>{s.program}</h3>
+          {"host" in s && <b>{s.host}</b>}
+        </>
+      )}
+      {"description" in s && <p>{s.description}</p>}
       <div className="ar-row">
-        <span className="ar-label">{s.category}</span>
-        {flag && (
-          <PlayLiveButton className="flex items-center gap-2">
-            <PlayCircle size={18} />
-            Listen Live
-          </PlayLiveButton>
-        )}
+        <span className="ar-label">
+          {shows.length > 1 && "cardGroup" in s ? s.cardGroup : s.category}
+        </span>
       </div>
     </article>
   );

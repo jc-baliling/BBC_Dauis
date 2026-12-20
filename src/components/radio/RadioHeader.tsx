@@ -8,7 +8,7 @@ import { featureFlags } from "@/src/content/flags";
 import { usePathname } from "next/navigation";
 const links = [
   ["/", "Listen Live"],
-  ["/lineup", "Lineup"],
+  ["/lineup", "Programs"],
   ["/tune-in", "Tune In"],
   ["/about", "Our Story"],
   ["/requests", "Requests"],

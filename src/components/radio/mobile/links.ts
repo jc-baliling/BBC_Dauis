@@ -9,7 +9,7 @@ import {
 import { showStationListings } from "@/src/content/flags";
 export const tabs = [
   { href: "/", label: "Live", icon: Radio },
-  { href: "/lineup", label: "Lineup", icon: CalendarDays },
+  { href: "/lineup", label: "Programs", icon: CalendarDays },
   {
     href: "/tune-in",
     label: "Tune In",

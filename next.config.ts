@@ -15,7 +15,8 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
-  ...(dev ? [] : ["upgrade-insecure-requests"]),
+  // Radiojar can redirect HTTPS playback to an HTTP edge even on localhost.
+  "upgrade-insecure-requests",
 ].join("; ");
 
 const nextConfig: NextConfig = {
